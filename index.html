@@ -1009,16 +1009,16 @@ window.CONTENT = {
       tr:{ t:'Museo de Cádiz', d:'İki Fenike mermer lahiti: erkek lahiti 1887\'de, kadın lahiti 1980\'de bulundu.' },
       en:{ t:'Museo de Cádiz', d:'Two Phoenician marble sarcophagi: the male one found in 1887, the female one in 1980.' } },
     // Sevilla
-    { id:'alcazar', city:'sevilla', type:'palace', ll:[-5.9914,37.3831], soon:true, q:'Real Alcázar de Sevilla',
+    { id:'alcazar', city:'sevilla', type:'palace', ll:[-5.9914,37.3831], model:'alcazar_sev', q:'Real Alcázar de Sevilla',
       tr:{ t:'Real Alcázar', d:'I. Pedro\'nun 1364–1366 arasında Granadalı, Toledolu ve Sevillalı ustalara yaptırdığı Müdeccen saray. Cephede Kastilyaca kitabe ile \"Allah\'tan başka galip yoktur\" yan yanadır.' },
       en:{ t:'Real Alcázar', d:'The Mudéjar palace Pedro I had built in 1364–1366 by craftsmen from Granada, Toledo and Seville. On its façade a Castilian inscription stands beside \"There is no victor but God\".' } },
-    { id:'catedral_sev', city:'sevilla', type:'cathedral', ll:[-5.9931,37.3858], soon:true, q:'Catedral de Sevilla',
+    { id:'catedral_sev', city:'sevilla', type:'cathedral', ll:[-5.9931,37.3858], model:'catedral_sev', q:'Catedral de Sevilla',
       tr:{ t:'Katedral ve Giralda', d:'Muvahhid ulu camisinin yerine 1401\'de başladı; tamamlandığında Ayasofya\'nın \"dünyanın en büyük katedrali\" unvanını aldı. Giralda caminin minaresiydi. Kolomb\'un mezarı ve III. Fernando\'nun dört dilli kitabesi burada.' },
       en:{ t:'Cathedral and Giralda', d:'Begun in 1401 on the site of the Almohad great mosque; when finished it took Hagia Sophia\'s title of world\'s largest cathedral. The Giralda was the mosque\'s minaret. Columbus\'s tomb and Ferdinand III\'s four-language epitaph are here.' } },
-    { id:'indias', city:'sevilla', type:'other', ll:[-5.9924,37.3846], soon:true, q:'Archivo General de Indias',
+    { id:'indias', city:'sevilla', type:'other', ll:[-5.9924,37.3846], model:'indias', q:'Archivo General de Indias',
       tr:{ t:'Hint Arşivi', d:'Eski tüccar borsası; 1785\'ten beri İspanya\'nın Amerika ve Filipinler arşivi. Macellan seferinin defterleri burada. Giriş ücretsiz.' },
       en:{ t:'Archive of the Indies', d:'The old merchants\' exchange, Spain\'s archive of the Americas and the Philippines since 1785. The Magellan expedition\'s ledgers are here. Free entry.' } },
-    { id:'oro', city:'sevilla', type:'castle', ll:[-5.9963,37.3824], soon:true, q:'Torre del Oro Sevilla',
+    { id:'oro', city:'sevilla', type:'castle', ll:[-5.9963,37.3824], model:'oro', q:'Torre del Oro Sevilla',
       tr:{ t:'Torre del Oro', d:'Muvahhidlerin 1220\'lerde nehri korumak için yaptığı on iki köşeli kule.' },
       en:{ t:'Torre del Oro', d:'The twelve-sided tower the Almohads built in the 1220s to guard the river.' } },
     { id:'sanjorge', city:'sevilla', type:'museum', ll:[-6.0028,37.3866], soon:true, q:'Castillo de San Jorge Sevilla',
@@ -1165,10 +1165,10 @@ window.CHRONO = {
     tavira: { y0:1778, ph:[[1778,"Limanın resmî gözetleme kulesi oldu.","Became the harbour's official watchtower."]] },
     felipe: { y0:1671, ph:[[1671,"İlk küçük şapel kuruldu.","The first small chapel was founded."],[1688,"Bugünkü eliptik kilisenin yapımı başladı; 1719'da açıldı.","Work began on today's elliptical church; it opened in 1719."],[1812,"İspanya'nın ilk anayasası burada tartışıldı ve ilan edildi.","Spain's first constitution was debated and proclaimed here."]] },
     museo_cdz: { ph:[[-470,"Gadir'de iki Fenike mermer lahiti yapıldı.","Two Phoenician marble sarcophagi were made in Gadir.",["MÖ 5. yy","5th c. BC"]],[1887,"Erkek lahiti bulundu.","The male sarcophagus was found."],[1980,"Kadın lahiti bulundu.","The female sarcophagus was found."]] },
-    alcazar: { y0:913, ph:[[913,"III. Abdurrahman vali kalesini yaptırdı.","Abd al-Rahman III built the governor's fortress."],[1172,"Muvahhidler saraylar ekledi; Alçı Avlusu bu dönemden.","The Almohads added palaces; the Patio del Yeso dates from then.",["12. yy","12th c."]],[1364,"I. Pedro Müdeccen sarayını yaptırdı (1364–1366).","Pedro I built his Mudéjar palace (1364–1366)."],[1526,"V. Karl burada evlendi.","Charles V was married here."]] },
-    catedral_sev: { y0:1401, nm:[[1172,"Muvahhid Ulu Camii","Almohad Great Mosque"],[1248,"Katedral (eski camide)","Cathedral (in the old mosque)"],[1401,null,null]], ph:[[1172,"Muvahhid Ulu Camii'nin yapımı başladı.","Work began on the Almohad Great Mosque."],[1184,"Minare, bugünkü Giralda, yükselmeye başladı; 1198'de bitti.","The minaret, today's Giralda, began to rise; it was finished in 1198."],[1248,"Fetihten sonra cami katedral oldu.","After the conquest the mosque became the cathedral."],[1401,"Gotik katedralin yapımı başladı.","Work began on the Gothic cathedral."],[1568,"Giralda'ya Rönesans çan kulesi eklendi.","A Renaissance belfry was added to the Giralda."]] },
-    indias: { y0:1584, ph:[[1584,"Tüccar borsası (Casa Lonja) olarak yapımı başladı.","Building began as the merchants' exchange (Casa Lonja)."],[1785,"Hint Arşivi kuruldu.","The Archive of the Indies was founded."]] },
-    oro: { y0:1220, ph:[[1220,"Muvahhidler nehri korumak için yaptı.","Built by the Almohads to guard the river."]] },
+    alcazar: { y0:913, ph:[[913,"III. Abdurrahman vali kalesini yaptırdı.","Abd al-Rahman III built the governor's fortress."],[1172,"Muvahhidler saraylar ekledi; Alçı Avlusu bu dönemden.","The Almohads added palaces; the Patio del Yeso dates from then.",["12. yy","12th c."]],[1364,"I. Pedro Müdeccen sarayını yaptırdı (1364–1366).","Pedro I built his Mudéjar palace (1364–1366)."],[1503,"Amerika ticaretini yöneten Casa de Contratación sarayda kuruldu.","The Casa de Contratación, which ran the trade with the Americas, was set up in the palace."],[1526,"V. Karl burada evlendi.","Charles V was married here."],[1987,"Katedral ve Hint Arşivi ile birlikte UNESCO Dünya Mirası oldu.","Became a UNESCO World Heritage Site together with the cathedral and the Archive of the Indies."]] },
+    catedral_sev: { y0:1401, nm:[[1172,"Muvahhid Ulu Camii","Almohad Great Mosque"],[1248,"Katedral (eski camide)","Cathedral (in the old mosque)"],[1401,null,null]], ph:[[1172,"Muvahhid Ulu Camii'nin yapımı başladı.","Work began on the Almohad Great Mosque."],[1184,"Minare, bugünkü Giralda, yükselmeye başladı; 1198'de bitti.","The minaret, today's Giralda, began to rise; it was finished in 1198."],[1248,"Fetihten sonra cami katedral oldu.","After the conquest the mosque became the cathedral."],[1401,"Gotik katedralin yapımı başladı.","Work began on the Gothic cathedral."],[1506,"Katedral tamamlandı; kubbe 1511'de çöktü ve yeniden yapıldı.","The cathedral was completed; the crossing collapsed in 1511 and was rebuilt."],[1568,"Giralda'ya Rönesans çan kulesi eklendi.","A Renaissance belfry was added to the Giralda."]] },
+    indias: { y0:1584, ph:[[1584,"Tüccar borsası (Casa Lonja) olarak yapımı başladı.","Building began as the merchants' exchange (Casa Lonja)."],[1598,"Juan de Herrera'nın tasarladığı bina tamamlandı.","The building designed by Juan de Herrera was completed."],[1785,"Hint Arşivi kuruldu.","The Archive of the Indies was founded."]] },
+    oro: { y0:1220, ph:[[1220,"Muvahhidler nehri korumak için yaptı.","Built by the Almohads to guard the river."],[1248,"Kastilya kuşatması: Bonifaz'ın gemileri Triana'ya giden tekne köprüsünü kırdı.","The Castilian siege: Bonifaz's ships broke the bridge of boats to Triana."],[1760,"Lizbon depreminden sonra altın kubbeli üst gövde eklendi.","After the Lisbon earthquake the top stage with the golden dome was added."],[1944,"Deniz Müzesi açıldı.","The Naval Museum opened."]] },
     sanjorge: { y0:1481, ph:[[1481,"Engizisyon kaleyi merkez ve hapishane yaptı.","The Inquisition made the castle its headquarters and prison."],[1785,"Engizisyon kaleden ayrıldı.","The Inquisition left the castle."]] },
     bellas: { y0:1602, l:["17. yy başı","early 17th c."], ph:[[1602,"La Merced manastırı yeniden yapıldı.","The convent of La Merced was rebuilt.",["17. yy başı","early 17th c."]],[1835,"Manastır Güzel Sanatlar Müzesi oldu.","The convent became the Museum of Fine Arts."]] },
     caridad: { y0:1663, ph:[[1663,"Miguel Mañara kardeşliğin başına geçti ve kiliseyi yeniden yaptırdı; kilise 1670'te bitti.","Miguel Mañara became head of the brotherhood and rebuilt the church, finished in 1670."]] },
@@ -2173,7 +2173,408 @@ window.MODELS = (function () {
     ]
   };
 
-  return { alcazaba, gibralfaro, catedral_mlg: catedral, teatro, alhambra, generalife };
+  /* ---------- Seville: one shared plan (metres; origin = centre of the cathedral, x = east, z = south).
+     Each model draws its own building in detail and its neighbours as plain masses. Plans are approximate. ---------- */
+  const SV = { brick:'#c98f6a', brick2:'#b97f5a', cream:'#ece0c8', ochre:'#d9b77e', gold:'#d4a62a', red:'#c4865c', red2:'#b8774f', tileB:'#2f5f8a', tileY:'#d9a43a', marbleP:'#c9877a', stone:'#ddd0b4', slate:'#3a3330' };
+  // the river runs NNW–SSE; east bank through the Torre del Oro
+  const RV = { u:[0.55, 0.835], nW:[-0.835, 0.55], p:[-293, 377], w:150 };
+  const bankE = t => [RV.p[0] + RV.u[0] * t, RV.p[1] + RV.u[1] * t], bankW = t => { const e = bankE(t); return [e[0] + RV.nW[0] * RV.w, e[1] + RV.nW[1] * RV.w]; };
+  const FOOT = [[-80, -100, 100, 48], [-66, 60, 6, 140], [6, 44, 78, 150], [-95, 138, 135, 445], [-305, 350, -255, 405], [-560, -110, -430, 20]];
+  function sevGround(B) {
+    const T = 1300, e0 = bankE(-T), e1 = bankE(T), w0 = bankW(-T), w1 = bankW(T), far = (p, s) => [p[0] - RV.nW[0] * s, p[1] - RV.nW[1] * s];
+    const P = (p, y) => [p[0], y, p[1]];
+    B.quad(P(e0, 0), P(e1, 0), P(far(e1, 1500), 0), P(far(e0, 1500), 0), '#d6ccb8');
+    B.quad(P(w0, 0), P(w1, 0), P(far(w1, -1500), 0), P(far(w0, -1500), 0), '#cfc3a9');
+    B.quad(P(e0, -1.6), P(e1, -1.6), P(w1, -1.6), P(w0, -1.6), '#4a7f8f');
+    B.quad(P(e0, 0), P(e1, 0), P(e1, -1.6), P(e0, -1.6), '#b9ab8c'); B.quad(P(w0, 0), P(w1, 0), P(w1, -1.6), P(w0, -1.6), '#b9ab8c');
+  }
+  // the city around: low white and ochre blocks with flat roofs, kept off the monuments and the river
+  function sevCity(B, seed, n) {
+    const R = rng(seed), inFoot = (x, z) => FOOT.some(f => x > f[0] && x < f[2] && z > f[1] && z < f[3]);
+    const riverDist = (x, z) => (x - RV.p[0]) * -RV.nW[0] + (z - RV.p[1]) * -RV.nW[1];
+    for (let i = 0, k = 0; i < n && k < n * 6; k++) {
+      const x = -560 + R() * 900, z = -380 + R() * 900, w = 10 + R() * 12, d = 10 + R() * 12;
+      if (inFoot(x, z) || inFoot(x + w / 2, z + d / 2) || inFoot(x - w / 2, z - d / 2)) continue;
+      const rd = riverDist(x, z); if (rd < 16 && rd > -RV.w - 16) continue;
+      const h = 7 + R() * 9; B.box(x, 0, z, w, h, d, R() < 0.6 ? '#f1ece2' : R() < 0.5 ? '#e7cf9b' : '#e9d8c4', { rot:(R() - 0.5) * 0.25 }); i++;
+    }
+  }
+  function giralda(B, x, z, simple) {
+    const S = 13.6, h = 51;
+    B.box(x, 0, z, S, h, S, SV.brick);
+    if (!simple) for (const [dx, dz, r] of [[0, -S / 2, 0], [0, S / 2, 0], [-S / 2, 0, Math.PI / 2], [S / 2, 0, Math.PI / 2]]) {
+      const ox = dx ? Math.sign(dx) * 0.12 : 0, oz = dz ? Math.sign(dz) * 0.12 : 0, ax = r ? 0 : 1, az = r ? 1 : 0;
+      for (const s of [-1, 1]) B.box(x + dx + ox + ax * s * 4.3, 22, z + dz + oz + az * s * 4.3, r ? 0.3 : 3.6, 26, r ? 3.6 : 0.3, SV.brick2);
+      for (let k = 0; k < 6; k++) B.box(x + dx + ox * 1.3, 6 + k * 7.2, z + dz + oz * 1.3, r ? 0.3 : 1.2, 2.6, r ? 1.2 : 0.3, '#3d2c22');
+      for (let k = 0; k < 7; k++) for (const s of [-1, 1]) B.box(x + dx + ox * 2.6 + ax * s * 4.3, 24 + k * 3.4, z + dz + oz * 2.6 + az * s * 4.3, r ? 0.12 : 2.6, 0.35, r ? 2.6 : 0.12, '#9c6a4b');
+    }
+    // Renaissance belfry (1568) and the Giraldillo
+    const y1 = h; B.box(x, y1, z, S + 0.6, 0.8, S + 0.6, SV.cream);
+    if (simple) B.box(x, y1 + 0.8, z, 11.4, 15.2, 11.4, SV.cream);
+    else { const a = 5.7; for (const [p, q] of [[[-a, -a], [a, -a]], [[a, -a], [a, a]], [[a, a], [-a, a]], [[-a, a], [-a, -a]]]) B.arches(x + p[0], z + p[1], x + q[0], z + q[1], y1 + 0.8, 8.5, 15.2, 1.1, 3, SV.cream, { pier:0.7 }); B.box(x, y1 + 15.2, z, 11.6, 0.8, 11.6, SV.ochre, { roof:true }); for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) B.cone(x + dx * 6, y1 + 16, z + dz * 6, 0.45, 2.2, SV.ochre, { seg:6 }); for (const [dx, dz] of [[0, -1], [0, 1]]) { B.cyl(x - 2.4, y1 + 3, z + dz * 5.2, 0.9, 1.6, '#8a6a3a', { seg:8 }); B.cyl(x + 2.4, y1 + 3, z + dz * 5.2, 0.9, 1.6, '#8a6a3a', { seg:8 }); } }
+    B.box(x, y1 + 16, z, 9.4, 9, 9.4, SV.cream); if (!simple) for (const [dx, dz] of [[0, -4.75], [0, 4.75], [-4.75, 0], [4.75, 0]]) B.box(x + dx, y1 + 18.5, z + dz, dx ? 0.1 : 2.4, 2.4, dz ? 0.1 : 2.4, '#f6f1e4');
+    B.box(x, y1 + 25, z, 7.6, 8, 7.6, SV.ochre);
+    B.cyl(x, y1 + 33, z, 3.1, 5, SV.cream, { seg:8 });
+    B.dome(x, y1 + 38, z, 3.1, SV.ochre, { seg:8, squash:1.1 }); B.cyl(x, y1 + 41, z, 0.9, 4.5, SV.cream, { seg:6 });
+    B.cyl(x, y1 + 45.5, z, 0.35, 5.5, SV.gold, { seg:6 }); B.box(x + 0.9, y1 + 49.2, z, 1.6, 2.2, 0.12, SV.gold); B.dome(x, y1 + 51, z, 0.45, SV.gold, { seg:6 });
+  }
+  function cathedralMass(B) {
+    B.box(0, 0, 0, 116, 26, 76, SV.stone); B.box(0, 26, 0, 116, 10, 16, SV.stone); B.box(0, 26, 0, 16, 10, 76, SV.stone); B.box(0, 36, 0, 18, 6, 18, SV.stone);
+    B.box(68, 0, 0, 20, 24, 28, SV.stone); B.dome(70, 24, 0, 9, '#cbbd9c', { seg:12 });
+    B.box(-49, 0, -66, 18, 24, 48, SV.stone); B.box(-2, 0, -88, 12, 16, 4, SV.stone); B.wall(-40, -88, 37, -88, 0, 9, 1.4, SV.stone); B.wall(37, -53, 37, -88, 0, 12, 6, SV.stone);
+    giralda(B, 44, -45, true);
+  }
+  function archivoMass(B) { B.box(-30, 0, 100, 56, 16.5, 56, '#d29a7a'); B.box(-30, 16.5, 100, 57, 1.2, 57, SV.cream); }
+  const ALC_WALL = [[0, 148], [95, 148], [95, 236], [132, 236], [132, 440], [-92, 440], [-92, 236], [-45, 198], [-14, 182], [0, 182]];
+  function alcazarMass(B) {
+    B.ring(ALC_WALL, 0, 11, 2.2, SV.red, { merlon:true }); B.box(40, 0, 150, 10, 14, 8, SV.red);
+    B.box(47, 0, 270, 92, 12, 76, '#e9dfc9'); B.box(-45, 0, 270, 50, 15, 60, '#dccdb0'); B.box(-20, 0, 206, 40, 12, 46, '#e6dac4');
+    B.plane(20, 0.05, 372, 220, 130, '#6f8a4a');
+  }
+  function oroMass(B, x, z) { B.cyl(x, 0, z, 7.4, 17.5, '#d9c08a', { seg:12 }); B.cyl(x, 17.5, z, 4.5, 9.5, '#d9c08a', { seg:12 }); B.cyl(x, 27, z, 2.6, 6, SV.cream, { seg:12 }); B.dome(x, 33, z, 2.7, SV.gold, { seg:12 }); }
+  function maestranza(B) { const x = -495, z = -44; circWall(B, x, z, 52, 0, 13, 3, '#f1ece2', 28); circWall(B, x, z, 49, 0, 4, 0.6, SV.red2, 28); annulus(B, x, 13, z, 34, 52, N.tile, { roof:true }); B.disc(x, 0.05, z, 30, '#d9b46a'); }
+  function sevContext(B, skip, seed, n) {
+    sevGround(B); sevCity(B, seed, n); maestranza(B);
+    if (skip !== 'cat') cathedralMass(B);
+    if (skip !== 'ind') archivoMass(B);
+    if (skip !== 'alc') alcazarMass(B);
+    if (skip !== 'oro') oroMass(B, -283, 377);
+  }
+
+  // ---------- Cathedral and Giralda ----------
+  const catedral_sev = {
+    orbit: { t: [0, 24, -15], dist: 260, yaw: 2.35, pitch: -0.42 },
+    build(B) {
+      sevContext(B, 'cat', 21, 150);
+      const st = SV.stone, st2 = '#d3c5a6', bx = k => -58 + k * 116 / 9;
+      B.plane(0, 0.04, 0, 140, 100, '#cbbfa5'); B.plane(0, 0.12, 0, 116, 76, '#e7dfcf');
+      // outer walls with portals: west façade, north and south sides, east end
+      wallg(B, -58, -38, -58, 38, 0, 16, 1.8, st, [[0.5, 6, 12], [0.2, 4, 9], [0.8, 4, 9]]);
+      B.box(-58, 16, 0, 1.8, 10, 44, st); B.box(-58, 26, 0, 1.8, 10, 16, st); wallg(B, -58, -8, -58, 8, 26, 10, 1.8, st, [[0.5, 6, 8, 2]]);
+      for (const s of [-1, 1]) {
+        wallg(B, -58, s * 38, 58, s * 38, 0, 16, 1.8, st, [[0.5, 7, 13]]);
+        B.wall(-58, s * 30, 58, s * 30, 16, 10, 1.2, st); B.wall(-58, s * 8, 58, s * 8, 26, 10, 1.2, st);
+        for (let k = 0; k < 9; k++) { if (k === 4) continue; const x = (bx(k) + bx(k + 1)) / 2; B.box(x, 30, s * 8.7, 3.6, 4.6, 0.1, '#fff3d0'); B.box(x, 19.5, s * 30.7, 3.6, 4.2, 0.1, '#fff3d0'); }
+        B.arches(-58, s * 30, -6.5, s * 30, 0, 10, 16, 1.2, 4, st2, { pier:1.4 }); B.arches(6.5, s * 30, 58, s * 30, 0, 10, 16, 1.2, 4, st2, { pier:1.4 });
+        for (let k = 1; k < 9; k++) B.wall(bx(k), s * 31, bx(k), s * 37.5, 0, 16, 0.9, st2);
+        // buttresses and pinnacles
+        for (let k = 0; k <= 9; k++) { const x = bx(k); B.box(x, 0, s * 40.3, 2.6, 19, 3, st); B.cone(x, 19, s * 40.3, 1.1, 4.5, st, { seg:6 }); B.box(x, 16, s * 31.2, 1.6, 13, 1.6, st, { roof:true }); B.cone(x, 29, s * 31.2, 0.8, 3.5, st, { seg:6, roof:true }); }
+      }
+      wallg(B, 58, -38, 58, 38, 0, 16, 1.8, st, [[0.5, 20, 14]]); B.box(58, 16, 0, 1.8, 10, 44, st); B.box(58, 26, 0, 1.8, 10, 16, st);
+      for (const s of [-1, 1]) wallg(B, -6.5, s * 38, 6.5, s * 38, 16, 20, 1.8, st, [[0.5, 4, 14, 4]]);
+      // piers: nave rows to 36 m, aisle rows to 26 m
+      for (let k = 1; k < 9; k++) { const x = bx(k); for (const z of [-8, 8]) B.cyl(x, 0, z, 1.5, 36, '#e9e1d2', { seg:10 }); for (const z of [-22, 22]) B.cyl(x, 0, z, 1.4, 26, '#e9e1d2', { seg:10 }); }
+      // vaults (flat, as roofs: hidden in the cut view)
+      B.box(0, 36, 0, 116, 1, 16, '#efe7d8', { roof:true }); B.box(0, 36, 0, 13, 1, 76, '#efe7d8', { roof:true });
+      for (const s of [-1, 1]) { B.box(-32, 26, s * 19, 52, 1, 22, '#efe7d8', { roof:true }); B.box(32, 26, s * 19, 52, 1, 22, '#efe7d8', { roof:true }); B.box(0, 16, s * 34, 116, 1, 8, '#efe7d8', { roof:true }); }
+      B.box(0, 37, 0, 16, 6, 16, st, { roof:true }); B.box(0, 43, 0, 13, 0.8, 13, st2, { roof:true }); for (const [dx, dz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) B.cone(dx * 8, 37, dz * 8, 0.9, 10, st, { seg:6, roof:true });
+      for (const s of [-1, 1]) for (let x = -52; x <= 52; x += 13) if (Math.abs(x) > 8) B.box(x, 37, s * 7.6, 1.2, 1.4, 1.2, st, { roof:true });
+      // choir (coro) with its two organs, and the Capilla Mayor with the high altarpiece
+      B.ring([[-19.3, -7], [-6.4, -7], [-6.4, 7], [-19.3, 7]], 0, 6, 0.7, '#6e4a2e', {}); B.box(-12.9, 6, 0, 12.9, 0.4, 14, '#5a3a22', { roof:true });
+      for (const s of [-1, 1]) { B.box(-12.9, 6, s * 7.6, 9, 13, 1.4, '#7a4527'); for (let i = 0; i < 9; i++) B.cyl(-16.6 + i * 0.95, 9, s * 8.5, 0.3, 6 + (i % 3) * 2.2, '#cfcfc8', { seg:6 }); B.box(-12.9, 19, s * 7.6, 9.8, 1.2, 1.8, SV.gold); }
+      for (let i = 0; i < 14; i++) B.box(7, 0, -6.5 + i, 0.15, 9, 0.12, SV.gold); B.box(7, 9, 0, 0.3, 0.6, 14, SV.gold);
+      B.box(18.6, 0, 0, 1.4, 24, 15, '#a8801c'); for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) B.box(17.8, 2.5 + r * 4.3, -6 + c * 2, 0.3, 3.4, 1.6, (r + c) % 2 ? SV.gold : '#e2bd45');
+      B.box(16, 0, 0, 3, 1.2, 8, '#d8cdb8'); B.box(17, 1.2, 0, 1.2, 1.4, 4, SV.gold);
+      // Columbus's tomb by the Puerta del Príncipe: four heralds carry the coffin
+      B.box(0, 0, 30, 5, 0.9, 4.4, '#cfc6b4');
+      for (const [dx, dz] of [[-1.4, -1.3], [1.4, -1.3], [-1.4, 1.3], [1.4, 1.3]]) { B.cyl(dx, 0.9, 30 + dz, 0.45, 2.3, dz < 0 ? '#6e5a44' : '#7c6650', { seg:8 }); B.dome(dx, 3.2, 30 + dz, 0.32, '#e8d9b8', { seg:8 }); B.box(dx, 2.5, 30 + dz, 0.95, 0.9, 0.95, dz < 0 ? '#9a3a2e' : '#3a5f8a'); }
+      B.box(0, 3.55, 30, 3.8, 0.9, 1.3, '#4a4038'); B.box(0, 3.4, 30, 4.6, 0.14, 0.16, '#3a3028');
+      // Capilla Real (1551–1575)
+      B.ring([[58, -14], [78, -14], [78, 14], [58, 14]], 0, 24, 1.6, st, { open:true });
+      B.box(68, 24, 0, 21.6, 1, 29.6, '#efe7d8', { roof:true }); drum(B, 68, 25, 0, 7, 4, st, 12, { roof:true }); B.dome(68, 29, 0, 7.2, '#cbbd9c', { seg:12, roof:true }); B.cyl(68, 36, 0, 1.4, 3, st, { seg:8, roof:true });
+      B.box(76.6, 0, 0, 1.2, 12, 9, '#a8801c'); B.box(75.4, 0, 0, 1.8, 2.4, 2.4, '#d9d4cc'); B.box(75.4, 2.4, 0, 1.4, 1, 1.6, '#c0c0c8');
+      // Patio de los Naranjos, Puerta del Perdón, Sagrario and the Giralda
+      B.plane(-1.5, 0.12, -65, 77, 46, '#b9846a');
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { const x = -32 + i * 12, z = -52 - j * 12; B.tree(x, 0, z, 1.3, 'orange'); B.box(x, 0.12, z - 6, 0.3, 0.05, 12, '#4a7f8f'); }
+      B.cyl(-2, 0, -64, 2.4, 0.8, st, { seg:8 }); B.cyl(-2, 0.8, -64, 0.35, 1.1, st, { seg:6 }); B.cyl(-2, 1.9, -64, 1.2, 0.35, '#cfc3a6', { seg:10 }); B.disc(-2, 0.82, -64, 2.1, '#4a7f8f');
+      B.wall(-40, -88, -8.5, -88, 0, 10, 1.6, st); B.wall(4.5, -88, 37, -88, 0, 10, 1.6, st);
+      B.arches(-8.5, -88, 4.5, -88, 0, 9, 18, 3.2, 1, '#e0cfae', { pier:3.6 }); B.box(-2, 18, -88, 13.6, 1, 3.6, st); B.box(-2, 1, -89.8, 5.6, 8, 0.15, '#3a6a4a');
+      B.box(-49, 0, -66, 18, 22, 48, st2); B.dome(-49, 22, -60, 6, '#cbbd9c', { seg:10 }); B.wall(37, -53, 37, -88, 0, 12, 1.4, st); B.box(42, 0, -72, 10, 12, 32, st2); B.gable(42, 12, -72, 32, 10, 2.2, N.tile, { rot:Math.PI / 2 });
+      B.wall(-40, -40, -40, -88, 0, 6, 1, st);
+      giralda(B, 44, -45, false);
+      for (let i = 0; i < 6; i++) B.tree(-75, 0, -60 + i * 22, 1.1, 'orange');
+    },
+    rooms: [
+      { id:'naranjos', v:{ p:[-2, 1.6, -80], t:[30, 18, -50] },
+        tr:{ t:'Portakal Avlusu', d:'Muvahhid ulu camisinin (1172–1198) abdest avlusu; caminin bugüne kalan iki parçasından biri, diğeri minaresi Giralda. Düzenli sıralanmış portakal ağaçlarını taş zemindeki küçük su kanalları sular. Avluya kuzeydeki Puerta del Perdón\'dan, Muvahhid döneminden kalan at nalı kemerli kapıdan girilir.' },
+        en:{ t:'Court of the Orange Trees', d:'The ablution court of the Almohad great mosque (1172–1198) and one of the two parts of the mosque that survive; the other is its minaret, the Giralda. Small channels in the stone floor water the rows of orange trees. You enter it from the north through the Puerta del Perdón, a horseshoe-arched gate left from the Almohad period.' },
+        hot:[ { p:[-2, 13, -88], tr:{ t:'Puerta del Perdón', d:'"Af Kapısı". At nalı kemeri ve bronz kaplı ahşap kanatları Muvahhid döneminden; heykeller ve kabartmalar 16. yüzyılda eklendi.' }, en:{ t:'Puerta del Perdón', d:'The "Gate of Forgiveness". Its horseshoe arch and bronze-clad wooden doors are Almohad; the statues and reliefs were added in the 16th century.' } },
+              { p:[-2, 3, -64], tr:{ t:'Çeşme', d:'Avlunun ortasındaki çeşmenin taş yalağının Vizigot döneminden kaldığı söylenir; caminin abdest çeşmesinin yerindedir.' }, en:{ t:'Fountain', d:'The stone basin of the fountain in the middle of the court is said to be Visigothic; it stands where the mosque\'s ablution fountain was.' } } ] },
+      { id:'giralda', v:{ p:[44, 53.4, -45], t:[-150, 0, 330] },
+        tr:{ t:'Giralda', d:'Ulu caminin minaresi 1184–1198 arasında yükseldi; Marakeş\'teki Kutubiye ve Rabat\'taki Hasan minareleriyle kardeştir. İçinde merdiven yerine 35 rampa vardır; müezzinin ata binerek çıkabildiği anlatılır. 1568\'de Hernán Ruiz üstüne Rönesans çan katını ekledi; tepedeki İnanç\'ı simgeleyen heykel rüzgârgülüdür ("Giraldillo") ve kuleye adını verir. Rüzgârgülüyle yaklaşık 104 metre.' },
+        en:{ t:'The Giralda', d:'The great mosque\'s minaret rose between 1184 and 1198; it is a sister of the Kutubiyya in Marrakesh and the Hassan Tower in Rabat. Inside, 35 ramps take the place of stairs; it is said the muezzin could ride up on horseback. In 1568 Hernán Ruiz added the Renaissance bell stage; the statue of Faith on top is a weathervane (the "Giraldillo") and gives the tower its name. About 104 metres with the weathervane.' },
+        hot:[ { p:[44, 98, -45], tr:{ t:'Giraldillo', d:'İnanç\'ı simgeleyen bronz heykel rüzgârla döner. 1999–2005 arasındaki onarımda yerini geçici olarak bir kopyası aldı; asıl heykel bugün yine kulenin tepesinde.' }, en:{ t:'Giraldillo', d:'The bronze figure of Faith turns with the wind. During its restoration in 1999–2005 a copy took its place for a while; the original is back on top of the tower today.' } },
+              { p:[47, 8, 265], far:true, tr:{ t:'Real Alcázar', d:'Güneyde, kırmızımsı surların arkasında Alcázar\'ın sarayları ve bahçeleri.' }, en:{ t:'Real Alcázar', d:'To the south, behind the reddish walls, the palaces and gardens of the Alcázar.' } },
+              { p:[-283, 34, 377], far:true, tr:{ t:'Torre del Oro', d:'Güneybatıda, Guadalquivir kıyısındaki Muvahhid kulesi.' }, en:{ t:'Torre del Oro', d:'To the south-west, the Almohad tower on the bank of the Guadalquivir.' } } ] },
+      { id:'nave', v:{ p:[-50, 1.6, 0], t:[0, 16, 0] },
+        tr:{ t:'Nefler ve koro', d:'Yapım 1401\'de, Kastilya\'nın fethinden beri katedral olarak kullanılan caminin yerinde başladı ve 1506\'da bitti. Beş nefli ve yan şapelli plan, caminin geniş ve dikdörtgen alanını izler; bu yüzden katedral uzun değil, geniştir. Dünyanın en büyük Gotik katedralidir. Ortadaki koroda iki büyük org ve oyma ahşap sıralar vardır.' },
+        en:{ t:'Naves and choir', d:'Work began in 1401 on the site of the mosque that had served as the cathedral since the Castilian conquest, and ended in 1506. The plan of five naves plus side chapels follows the broad rectangle of the mosque, which is why the cathedral is wide rather than long. It is the largest Gothic cathedral in the world. The choir in the middle has two great organs and carved wooden stalls.' },
+        hot:[ { p:[-12.9, 21, 8], tr:{ t:'Orglar', d:'Koronun iki yanında büyük org kasaları yükselir; borular kasaların üstündedir.' }, en:{ t:'Organs', d:'Great organ cases rise on both sides of the choir, with their pipes above them.' } },
+              { p:[-32, 34, 0], tr:{ t:'Orta nef', d:'Orta nef ve transept yaklaşık 36 metre yüksekliğindedir; dört yan nef daha alçaktır.' }, en:{ t:'Central nave', d:'The central nave and transept are about 36 metres high; the four side aisles are lower.' } } ] },
+      { id:'mayor', v:{ p:[1, 1.6, 0], t:[19, 11, 0] },
+        tr:{ t:'Capilla Mayor ve büyük sunak', d:'Dünyanın en büyük sunak panolarından biri: yüzlerce oymalı ve yaldızlı figürle İsa\'nın ve Meryem\'in hayatı anlatılır. Flaman usta Pieter Dancart 1482\'de başladı, iş 16. yüzyılın ortasına kadar sürdü. Önündeki yaldızlı demir parmaklık 16. yüzyıldandır. Transeptin üstündeki kubbe 1511\'de çöktü ve yeniden yapıldı.' },
+        en:{ t:'Capilla Mayor and the high altarpiece', d:'One of the largest altarpieces in the world: hundreds of carved and gilded figures tell the lives of Christ and the Virgin. The Flemish master Pieter Dancart began it in 1482 and the work went on until the mid-16th century. The gilded iron screen in front is 16th-century. The crossing vault collapsed in 1511 and was rebuilt.' },
+        hot:[ { p:[18, 14, 0], tr:{ t:'Retablo Mayor', d:'Oyma ahşap üzerine altın varak; onlarca sahne ve yüzlerce figür.' }, en:{ t:'Retablo Mayor', d:'Gold leaf on carved wood; dozens of scenes and hundreds of figures.' } },
+              { p:[0, 40, 0], tr:{ t:'Kubbe (cimborrio)', d:'1511\'deki çöküşten sonra yeniden yapıldı; 1888\'de bir kez daha çöktü ve onarıldı.' }, en:{ t:'Crossing (cimborrio)', d:'Rebuilt after the collapse of 1511; it fell again in 1888 and was repaired.' } } ] },
+      { id:'colon', v:{ p:[0, 1.6, 17], t:[0, 3.5, 30] },
+        tr:{ t:'Kolomb\'un mezarı', d:'Arturo Mélida\'nın anıtı 1891\'de Havana için yapıldı; İspanya 1898\'de Küba\'yı kaybedince Sevilla\'ya getirildi. Tabutu Kastilya, León, Aragon ve Navarra krallıklarını simgeleyen dört haberci taşır. 2000\'lerdeki DNA çalışmaları buradaki kalıntıların en azından bir kısmının Kolomb\'a ait olduğunu gösterdi.' },
+        en:{ t:'Tomb of Columbus', d:'Arturo Mélida\'s monument was made in 1891 for Havana and brought to Seville when Spain lost Cuba in 1898. Four heralds standing for the kingdoms of Castile, León, Aragon and Navarre carry the coffin. DNA studies in the 2000s showed that at least part of the remains here belong to Columbus.' },
+        hot:[ { p:[0, 4.6, 30], tr:{ t:'Dört haberci', d:'Öndekiler başlarını dik tutar, arkadakiler eğer; öndekilerin Kolomb\'u destekleyen Kastilya ve León olduğu anlatılır.' }, en:{ t:'The four heralds', d:'The front pair hold their heads high and the rear pair bow theirs; the front pair are said to be Castile and León, who backed Columbus.' } } ] },
+      { id:'real', v:{ p:[59, 1.6, 0], t:[76, 7, 0] },
+        tr:{ t:'Capilla Real', d:'Katedralin doğu ucundaki kubbeli Rönesans şapeli (1551–1575). Sevilla\'yı 1248\'de fetheden III. Fernando\'nun gümüş tabutu, oğlu Bilge Alfonso\'nun ve eşi Beatriz\'in mezarları ile şehrin koruyucusu Virgen de los Reyes heykeli buradadır. III. Fernando\'nun mezar kitabesi Latince, Kastilyaca, Arapça ve İbranice yazılmıştır.' },
+        en:{ t:'Royal Chapel', d:'The domed Renaissance chapel at the east end of the cathedral (1551–1575). It holds the silver coffin of Ferdinand III, who took Seville in 1248, the tombs of his son Alfonso the Wise and his wife Beatrice, and the city\'s patron image, the Virgen de los Reyes. Ferdinand III\'s epitaph is written in Latin, Castilian, Arabic and Hebrew.' },
+        hot:[ { p:[75.4, 3.2, 0], tr:{ t:'III. Fernando\'nun tabutu', d:'Gümüş tabut sunağın önünde durur; yılda birkaç kez açılarak gösterilir.' }, en:{ t:'Ferdinand III\'s coffin', d:'The silver coffin stands before the altar and is opened for viewing a few times a year.' } } ] }
+    ]
+  };
+
+  // ---------- Real Alcázar ----------
+  const alcazar_sev = {
+    orbit: { t: [10, 6, 290], dist: 340, yaw: 2.6, pitch: -0.55 },
+    build(B) {
+      sevContext(B, 'alc', 33, 140);
+      const R = rng(5), W = SV.red, ST = N.stucco, WH = N.white;
+      B.plane(20, 0.05, 372, 220, 130, '#7f9150');
+      B.ring(ALC_WALL, 0, 11, 2.2, W, { merlon:true });
+      for (const p of [[95, 190], [132, 300], [132, 380], [-92, 300], [-92, 380], [20, 440], [80, 440]]) B.box(p[0], 0, p[1], 7, 14, 7, SV.red2);
+      // Puerta del León
+      tower(B, 40, 0, 150, 11, 8, 14, W, ['n', 's'], { spring:5, gap:4 }); B.box(40, 8.6, 145.85, 4.6, 3, 0.12, '#f3ead4'); B.box(40, 9.6, 145.8, 2.4, 1.2, 0.1, SV.tileY);
+      // Patio del León and the arched wall into the Montería
+      B.plane(40, 0.06, 165, 40, 30, N.pave);
+      B.wall(0, 180, 32, 180, 0, 9, 1.4, W); B.wall(58, 180, 95, 180, 0, 9, 1.4, W); B.arches(32, 180, 58, 180, 0, 4.5, 9, 1.4, 3, W, { pier:1.6 });
+      // Sala de la Justicia and Patio del Yeso (Almohad, 12th c.)
+      hall(B, 62, 157, 74, 171, 10, { col:ST, g:{ e:[[0.5, 3, 4.5]], w:[[0.5, 2.4, 3.6]] }, frieze:6, ceil:'wood' }); pyr(B, 68, 10, 164, 13.4, 15.4, 3, N.tile, { roof:true });
+      B.plane(84.5, 0.06, 166, 21, 26, N.pave); B.pool(84.5, 0, 168, 3, 16);
+      B.arches(74.5, 154, 94.5, 154, 0, 3.6, 10, 0.9, 7, ST, { pier:0.5 });
+      for (let i = 0; i < 13; i++) for (let j = 0; j < 5; j++) { const x = 76 + i * 1.5 + (j % 2) * 0.75, y = 5.2 + j * 0.9, zf = 154.5; B.quad([x - 0.62, y, zf], [x, y + 0.42, zf], [x + 0.62, y, zf], [x, y - 0.42, zf], '#c9b48a'); }
+      B.wall(74.5, 152, 94.5, 152, 0, 10, 0.8, ST); B.tree(80, 0, 174, 1.1, 'orange'); B.tree(89, 0, 174, 1.1, 'orange'); B.tree(80, 0, 160, 1, 'orange');
+      // Patio de la Montería and the façade of Pedro I's palace (1364)
+      B.plane(47, 0.06, 206, 95, 50, '#d9cfbb');
+      const fz = 232;
+      B.box(47, 0, fz + 1, 36, 15, 2, '#f1e9d6');
+      B.box(47, 0, fz, 7, 6.5, 0.2, '#3a2f28'); B.box(47, 6.5, fz - 0.05, 9, 0.5, 0.3, '#cfc1a2');
+      for (const s of [-1, 1]) { B.arches(47 + s * 6, fz - 0.2, 47 + s * 15, fz - 0.2, 0, 4, 6.5, 0.3, 3, '#e3d6bb', { pier:0.4 }); for (let i = 0; i < 2; i++) { const x = 47 + s * (5 + i * 6.5); B.box(x, 10.8, fz - 0.15, 3, 3, 0.2, '#3a2f28'); B.cyl(x, 10.8, fz - 0.3, 0.18, 3, N.marble, { seg:6 }); } }
+      B.box(47, 9.2, fz - 0.1, 24, 0.9, 0.25, SV.tileB); B.box(47, 14.2, fz - 0.15, 30, 0.6, 0.3, '#cdb98f');
+      B.box(47, 15, fz - 1.2, 37, 0.7, 4.4, N.wood); for (let i = 0; i < 18; i++) B.box(30 + i * 2, 14.4, fz - 2.6, 0.4, 0.6, 1.6, '#5a2f17');
+      B.box(47, 15.7, fz + 1, 36, 0.5, 2.8, N.tile, { roof:true });
+      for (const [x0, x1] of [[0, 29], [65, 95]]) { B.box((x0 + x1) / 2, 0, fz + 1, x1 - x0, 9, 2, '#efe6d3'); for (let x = x0 + 3; x < x1 - 2; x += 5) B.box(x, 3, fz - 0.06, 1.2, 2.4, 0.1, '#3a2f28'); }
+      // Cuarto del Almirante (Casa de Contratación, 1503)
+      hall(B, -20, 184, 0, 230, 11, { col:'#efe6d3', dado:false, g:{ e:[[0.15, 3, 4], [0.5, 3, 4], [0.85, 3, 4]] }, ceil:'wood', roofTile:3.2, floor:'#cfc1a2' });
+      B.box(-19, 1.5, 207, 0.4, 6, 8, '#3a5f8a'); B.box(-18.8, 2.2, 207, 0.2, 4.6, 6.4, '#c9a227'); B.box(-18.7, 2.5, 207, 0.1, 4, 5.8, '#4a6b8f');
+      B.arches(0, 186, 0, 228, 0, 4, 7, 0.8, 6, '#efe6d3', { pier:1.2 });
+      // ---- the palace of Pedro I ----
+      B.plane(47, 0.04, 275, 95, 86, N.marble);
+      for (const [x0, z0, x1, z1] of [[41, 234, 54, 244], [0, 234, 40, 247], [55, 234, 95, 250], [40, 272, 95, 318], [-4, 272, 40, 318], [66, 250, 95, 272]]) hall(B, x0, z0, x1, z1, 9, { col:ST, floor:false, frieze:6, ceil:'wood', roofTile:2.4, g:{ n:[[0.5, 2.2, 3.4]], s:[[0.5, 2.2, 3.4]], e:[[0.5, 2.2, 3.4]], w:[[0.5, 2.2, 3.4]] } });
+      // Patio de las Doncellas: lower arcades (14th c.), Renaissance upper gallery (16th c.), sunken gardens and the long pool
+      const dx0 = 13, dx1 = 35, dz0 = 252, dz1 = 268;
+      B.plane(24, 0.12, 260, 29, 23, N.marble);
+      for (const [a, b] of [[[dx0, dz0], [dx1, dz0]], [[dx1, dz0], [dx1, dz1]], [[dx1, dz1], [dx0, dz1]], [[dx0, dz1], [dx0, dz0]]]) {
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 3.2);
+        B.arches(a[0], a[1], b[0], b[1], 0, 4.3, 8, 0.6, n, ST, { pier:0.35 }); B.arches(a[0], a[1], b[0], b[1], 8.5, 11.8, 14, 0.4, n, '#f3ede0', { pier:0.3 });
+        B.box((a[0] + b[0]) / 2, 8, (a[1] + b[1]) / 2, Math.abs(b[0] - a[0]) + 0.8, 0.5, Math.abs(b[1] - a[1]) + 0.8, '#d9c9a2');
+      }
+      for (const [x, z] of [[dx0, dz0], [dx1, dz0], [dx1, dz1], [dx0, dz1]]) B.box(x, 0, z, 1.2, 14, 1.2, ST);
+      for (const [a, b] of [[[9.5, 248.5], [38.5, 248.5]], [[38.5, 248.5], [38.5, 271.5]], [[38.5, 271.5], [9.5, 271.5]]]) wallg(B, a[0], a[1], b[0], b[1], 0, 14, 0.8, ST, [[0.5, 2.4, 3.6]]);
+      for (const [x, z, w, d] of [[24, 250.25, 30, 3.5], [24, 269.75, 30, 3.5], [11.25, 260, 3.5, 16], [36.75, 260, 3.5, 16]]) B.box(x, 14, z, w, 0.5, d, N.tile, { roof:true });
+      B.box(24, 0, 260, 18, 0.4, 2, N.marble); B.plane(24, 0.42, 260, 17.4, 1.4, N.water);
+      for (const s of [-1, 1]) { const zc = 260 + s * 4.5; B.plane(24, -1.3, zc, 18, 5.4, '#6f8a4a'); B.quad([15, 0, zc - 2.7], [33, 0, zc - 2.7], [33, -1.3, zc - 2.7], [15, -1.3, zc - 2.7], '#bfae8a'); B.quad([15, 0, zc + 2.7], [33, 0, zc + 2.7], [33, -1.3, zc + 2.7], [15, -1.3, zc + 2.7], '#bfae8a'); for (let i = 0; i < 4; i++) B.tree(17.5 + i * 4.3, -1.3, zc, 1.05, 'orange'); }
+      // Salón de Embajadores: triple horseshoe arcades, gilded wooden dome of 1427
+      hall(B, -1, 255, 9.5, 265.5, 13, { col:ST, skip:'e', floor:false, frieze:9.5, g:{ n:[[0.5, 5, 6]], s:[[0.5, 5, 6]] } });
+      B.arches(9.5, 255, 9.5, 265.5, 0, 4.6, 7.4, 0.8, 3, ST, { pier:0.5 }); B.wall(9.5, 255, 9.5, 265.5, 7.4, 5.6, 0.8, ST);
+      sqHole(B, 4.25, 13, 260.25, 5.6, 5.6, 5, N.gilt, { roof:true }); starDome(B, 4.25, 13, 260.25, 5, 0.95);
+      B.ring([[-1.4, 254.6], [9.9, 254.6], [9.9, 265.9], [-1.4, 265.9]], 13, 6, 0.8, ST, { roof:true }); pyr(B, 4.25, 19, 260.25, 12.4, 12.4, 3.4, N.tile, { roof:true });
+      for (const s of [-1, 1]) B.box(4.25, 9.6, 260.25 + s * 5.7, 6, 0.5, 1.2, '#2b2622');
+      // Patio de las Muñecas: the private court, upper floors of the 19th century
+      const mx0 = 52, mx1 = 62, mz0 = 253, mz1 = 262;
+      B.plane(57, 0.12, 257.5, 13, 12, N.marble);
+      for (const [a, b] of [[[mx0, mz0], [mx1, mz0]], [[mx1, mz0], [mx1, mz1]], [[mx1, mz1], [mx0, mz1]], [[mx0, mz1], [mx0, mz0]]]) { const n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.4); B.arches(a[0], a[1], b[0], b[1], 0, 3, 5.6, 0.4, n, ST, { pier:0.25 }); B.arches(a[0], a[1], b[0], b[1], 5.6, 8.2, 10, 0.35, n, '#f3ede0', { pier:0.25 }); B.wall(a[0], a[1], b[0], b[1], 10, 3.2, 0.35, '#f3ede0'); }
+      B.box(57, 13.2, 257.5, 11.4, 0.4, 10.4, N.glow, { roof:true }); B.box(57, 0, 257.5, 1.1, 0.5, 1.1, N.marble);
+      for (const [x0, z0, x1, z1] of [[49, 250, 66, 253], [49, 262, 66, 272], [49, 253, 52, 262], [62, 253, 66, 262]]) B.box((x0 + x1) / 2, 13.2, (z0 + z1) / 2, x1 - x0, 0.5, z1 - z0, N.tile, { roof:true });
+      // Palacio Gótico (Alfonso X, 13th c.) and the Baños de Doña María de Padilla under the Patio del Crucero
+      for (const [z0, z1] of [[250, 268], [270, 300]]) {
+        hall(B, -72, z0, -20, z1, 14, { col:'#efe6d3', floor:'#d9cfbb', tile:SV.tileB, g:{ n:[[0.5, 3, 5]], s:[[0.3, 3, 5], [0.7, 3, 5]], e:[[0.5, 2.6, 4]] }, ceil:'wood' });
+        for (let x = -66; x < -24; x += 9) { B.box(x, 2.2, z0 + 0.9, 6.5, 6.5, 0.15, (x / 9 | 0) % 2 ? '#8a5a3a' : '#6e6a4a'); B.box(x, 2.2, z1 - 0.9, 6.5, 6.5, 0.15, (x / 9 | 0) % 2 ? '#6e6a4a' : '#8a5a3a'); }
+        B.box(-46, 1.3, z0 + 0.6, 51, 0.5, 0.2, SV.tileY); B.box(-46, 1.3, z1 - 0.6, 51, 0.5, 0.2, SV.tileY);
+        B.box(-46, 14, (z0 + z1) / 2, 53, 0.6, z1 - z0 + 1, '#ddd1b8', { roof:true });
+        for (let x = -70; x <= -22; x += 6) for (const z of [z0, z1]) B.box(x, 14.6, z, 1.1, 1.1, 0.8, '#efe6d3', { roof:true });
+      }
+      B.plane(-46, 0.06, 226, 50, 42, '#d9cfbb');
+      for (let i = 0; i < 4; i++) for (const z of [212, 240]) B.tree(-64 + i * 12, 0, z, 1, 'orange');
+      B.plane(-45, -8, 227, 36, 9, '#c9bda3'); B.plane(-45, -7.8, 227, 34, 3.2, N.water);
+      for (const s of [-1, 1]) B.wall(-63, 227 + s * 4.5, -27, 227 + s * 4.5, -8, 3, 0.8, '#bfae8a');
+      vault(B, -63, -27, 227, -5, 4.5, '#c8b894'); B.wall(-63, 222.5, -63, 231.5, -8, 7.5, 0.8, '#bfae8a');
+      B.stairs(-23.5, -8, 227, 3, 9, 8, 14, '#cfc1a2');
+      // gardens: Estanque de Mercurio, Galería del Grutesco, Jardín de las Damas, Pabellón de Carlos V
+      B.box(-42, 0, 314, 22, 1.6, 15, '#cfc1a2'); B.plane(-42, 1.68, 314, 20.6, 13.6, N.water); B.cyl(-42, 1.6, 314, 0.9, 2.4, '#8a7a5c', { seg:8 }); B.cyl(-42, 4, 314, 0.25, 1.8, '#2e3b38', { seg:6 }); B.dome(-42, 5.8, 314, 0.3, '#2e3b38', { seg:6 });
+      B.wall(-26, 300, -26, 395, 0, 7, 3, '#b9a27a'); B.arches(-26, 300, -26, 395, 7, 9.5, 11, 1.2, 22, '#c9b28a', { pier:0.7 }); B.box(-26, 11, 347.5, 3.6, 0.4, 95, '#b9a27a', { roof:true });
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) { const x = -12 + i * 18, z = 318 + j * 20; B.box(x, 0, z, 14, 0.9, 1, N.myrtle); B.box(x, 0, z + 8, 14, 0.9, 1, N.myrtle); B.box(x - 6.6, 0, z + 4, 1, 0.9, 8, N.myrtle); B.box(x + 6.6, 0, z + 4, 1, 0.9, 8, N.myrtle); if ((i + j) % 2) B.tree(x, 0, z + 4, 1.2, 'orange'); else cypress(B, x, 0, z + 4, 7); }
+      B.cyl(24, 0, 357, 3, 0.8, '#cfc1a2', { seg:12 }); B.disc(24, 0.82, 357, 2.7, N.water); B.cyl(24, 0.8, 357, 0.4, 3, '#8a7a5c', { seg:6 });
+      for (let i = 0; i < 18; i++) B.tree(-80 + R() * 200, 0, 405 + R() * 28, 1.2 + R() * 0.5, R() < 0.3 ? 'pine' : 'orange');
+      hall(B, 55, 415, 65, 425, 5, { col:'#efe6d3', dado:true, g:{ n:[[0.5, 3, 3.6]], s:[[0.5, 3, 3.6]], e:[[0.5, 3, 3.6]], w:[[0.5, 3, 3.6]] } });
+      for (const [a, b] of [[[52, 412], [68, 412]], [[68, 412], [68, 428]], [[68, 428], [52, 428]], [[52, 428], [52, 412]]]) B.arches(a[0], a[1], b[0], b[1], 0, 2.6, 4, 0.4, 5, '#efe6d3', { pier:0.3 });
+      B.box(60, 4, 420, 17, 0.4, 17, N.tile, { roof:true }); B.box(60, 4.4, 420, 10.6, 1.2, 10.6, '#efe6d3', { roof:true }); B.dome(60, 5.6, 420, 5, N.tile, { seg:12, squash:0.5, roof:true });
+    },
+    rooms: [
+      { id:'leon', v:{ p:[40, 1.6, 132], t:[40, 8, 150] },
+        tr:{ t:'Aslan Kapısı', d:'Alcázar\'a bugün Plaza del Triunfo\'daki Puerta del León\'dan girilir. Kırmızımsı surlar Muvahhid ve daha eski dönemlerden kalır; 913\'te III. Abdurrahman burada bir vali kalesi yaptırmıştı. 11. yüzyılda Sevilla Taifa kralı şair el-Mu\'temid\'in sarayı da bu alandaydı. Kapının üstündeki taçlı aslan çini panosu 19. yüzyıl sonundan.' },
+        en:{ t:'Lion Gate', d:'Today you enter the Alcázar through the Puerta del León on the Plaza del Triunfo. The reddish walls go back to the Almohads and earlier; in 913 Abd al-Rahman III built a governor\'s fortress here. In the 11th century the palace of al-Mu\'tamid, the poet king of the taifa of Seville, also stood on this ground. The tiled panel of the crowned lion above the gate dates from the late 19th century.' },
+        hot:[ { p:[40, 10.6, 145.5], tr:{ t:'Aslan panosu', d:'Kastilya\'nın taçlı aslanı, pençesinde haç tutar.' }, en:{ t:'Lion panel', d:'The crowned lion of Castile, holding a cross in its paw.' } } ] },
+      { id:'yeso', v:{ p:[84, 1.6, 176], t:[84, 6, 153] },
+        tr:{ t:'Alçı Avlusu ve Adalet Salonu', d:'Patio del Yeso, 12. yüzyıldaki Muvahhid sarayından kalan en önemli parça: havuzun ucundaki kemerlerin üstünde, eşkenar dörtgen ağ biçimli alçı süsleme (sebka) Giralda\'daki desenin kardeşidir. Yanındaki Adalet Salonu (Sala de la Justicia) 14. yüzyılda, XI. Alfonso döneminde yapıldı; ortasındaki küçük havuzla Müdeccen üslubun ilk örneklerindendir.' },
+        en:{ t:'Plaster Court and Hall of Justice', d:'The Patio del Yeso is the most important survival of the 12th-century Almohad palace: above the arches at the end of the pool, a lozenge-net plaster pattern (sebka) is a sibling of the design on the Giralda. The Hall of Justice beside it was built in the 14th century under Alfonso XI; with its small central pool it is one of the first examples of the Mudéjar style.' },
+        hot:[ { p:[84.5, 7, 153.2], tr:{ t:'Sebka', d:'Kemerlerden yükselen ince alçı ağ; Muvahhid süslemesinin sade ama ritimli dili.' }, en:{ t:'Sebka', d:'The fine plaster net rising from the arches: the plain but rhythmic language of Almohad decoration.' } },
+              { p:[68, 7, 164], tr:{ t:'Adalet Salonu', d:'Kare salonun ortasındaki havuz ve ahşap tavanı, 14. yüzyıl Sevilla sarayının öncüsüdür.' }, en:{ t:'Hall of Justice', d:'The pool in the middle of the square hall and its wooden ceiling foreshadow the 14th-century palace.' } } ] },
+      { id:'monteria', v:{ p:[47, 1.6, 196], t:[47, 10, 232] },
+        tr:{ t:'Av Avlusu ve sarayın cephesi', d:'I. Pedro\'nun sarayının cephesi 1364\'te Granadalı, Toledolu ve Sevillalı ustalarca yapıldı. Mavi çini kuşağın üstündeki Kastilyaca kitabe sarayı "çok yüce, çok soylu, çok güçlü ve fatih Kastilya ve León kralı Don Pedro"nun yaptırdığını söyler; hemen yanında Arapça "Allah\'tan başka galip yoktur" yazıları tekrarlanır — Nasrîlerin Elhamra\'daki sözü. Üstte oymalı ahşap saçak vardır.' },
+        en:{ t:'Court of the Hunt and the palace façade', d:'The façade of Pedro I\'s palace was built in 1364 by craftsmen from Granada, Toledo and Seville. A Castilian inscription above the blue tile band says the palace was built by "the very high, very noble, very powerful and conquering Don Pedro, king of Castile and León"; beside it the Arabic "There is no victor but God" is repeated — the Nasrid motto of the Alhambra. Above is a carved wooden eave.' },
+        hot:[ { p:[47, 9.6, 231.5], tr:{ t:'İki dilli kitabe', d:'Kastilyaca kitabe yılı İspanya takvimiyle 1402 olarak verir; bu, bizim takvimimizle 1364\'tür.' }, en:{ t:'Two-language inscription', d:'The Castilian inscription gives the year as 1402 of the Spanish era, which is 1364 in our calendar.' } },
+              { p:[47, 15.6, 230], tr:{ t:'Ahşap saçak', d:'Cepheyi yağmurdan koruyan oymalı, boyalı ahşap saçak.' }, en:{ t:'Wooden eave', d:'The carved and painted wooden eave that shelters the façade from the rain.' } } ] },
+      { id:'almirante', v:{ p:[-3, 1.6, 207], t:[-19, 4, 207] },
+        tr:{ t:'Amiral Dairesi', d:'Katolik Hükümdarlar 1503\'te Amerika ile ticareti ve gemi yolculuklarını yöneten Casa de Contratación\'u burada kurdu. Kaşifler, haritacılar ve kaptanlar burada ruhsat aldı. Mahkeme salonundaki Alejo Fernández\'in "Denizcilerin Meryem\'i" tablosunda (1530\'lar) Meryem\'in pelerini altında gemiler ve denizciler görülür.' },
+        en:{ t:'Admiral\'s Quarters', d:'In 1503 the Catholic Monarchs set up the Casa de Contratación here to run trade and voyages to the Americas. Explorers, map-makers and captains were licensed here. In the audience hall, Alejo Fernández\'s "Virgin of the Navigators" (1530s) shows ships and sailors sheltering under the Virgin\'s cloak.' },
+        hot:[ { p:[-18.6, 4.8, 207], tr:{ t:'Denizcilerin Meryem\'i', d:'Pelerinin altındaki figürlerin bazılarının Kolomb ve dönemin kaşifleri olduğu düşünülür.' }, en:{ t:'Virgin of the Navigators', d:'Some of the figures under the cloak are thought to be Columbus and other explorers of the time.' } } ] },
+      { id:'doncellas', v:{ p:[33, 1.6, 266.5], t:[15, 3, 253] },
+        tr:{ t:'Bakireler Avlusu', d:'Sarayın resmî avlusu: zarif lobe kemerler, alçı süslemeler ve çini lambriler 14. yüzyıldan; üst kat galerisi 16. yüzyılda, V. Karl döneminde İtalyan Rönesansı tarzında eklendi. Ortadaki uzun havuz ve iki yanındaki gömme bahçeler 16. yüzyılda mermerle kapatılmıştı; 2000\'lerdeki kazılarda yeniden ortaya çıkarıldı. Adı, Müslüman krallara her yıl yüz bakire verildiği efsanesinden gelir.' },
+        en:{ t:'Court of the Maidens', d:'The palace\'s official court: the delicate lobed arches, stucco and tile dados are 14th-century; the upper gallery was added in the 16th century, under Charles V, in the Italian Renaissance style. The long pool in the middle and the sunken gardens beside it were paved over in marble in the 16th century and uncovered again by excavations in the 2000s. Its name comes from the legend of a yearly tribute of a hundred maidens to the Muslim kings.' },
+        hot:[ { p:[24, 0.8, 260], tr:{ t:'Havuz ve gömme bahçeler', d:'Bahçe yataklarının yürüme yolundan aşağıda olması, ağaçların meyvesini el hizasına getirir; Elhamra\'daki Generalife\'de de aynı fikir vardır.' }, en:{ t:'Pool and sunken gardens', d:'Setting the beds below the walkway brings the fruit of the trees to hand height; the same idea appears in the Generalife at the Alhambra.' } },
+              { p:[24, 12, 252], tr:{ t:'Rönesans galerisi', d:'Üst kattaki yarım daire kemerler ve mermer sütunlar 1540\'lardan.' }, en:{ t:'Renaissance gallery', d:'The round arches and marble columns of the upper floor date from the 1540s.' } } ] },
+      { id:'embajadores', v:{ p:[8, 1.6, 262], t:[4, 13, 259] },
+        tr:{ t:'Elçiler Salonu', d:'Sarayın en görkemli odası, eski kabul salonu. Üç yanda üçlü at nalı kemerler vardır; tavanı 1427\'de Diego Ruiz\'in yaptığı yaldızlı ahşap kubbe örter. Kubbe yıldız desenli geçmelerden oluşur ve yarım portakala benzetildiği için salona "Media Naranja" da denir. 1526\'da V. Karl ile Portekizli İsabel\'in düğünü Alcázar\'da yapıldı.' },
+        en:{ t:'Hall of the Ambassadors', d:'The most splendid room of the palace, the old throne hall. Triple horseshoe arcades open on three sides, and the ceiling is the gilded wooden dome made by Diego Ruiz in 1427. The dome is built of interlocking star patterns and, being likened to half an orange, gives the hall its other name, "Media Naranja". In 1526 Charles V and Isabella of Portugal were married in the Alcázar.' },
+        hot:[ { p:[4.25, 15.5, 260.25], tr:{ t:'Yaldızlı kubbe (1427)', d:'Sedir ağacından geçmeler ve altın varak; kubbenin eteğinde bir sıra küçük kral portresi sonradan eklendi.' }, en:{ t:'Gilded dome (1427)', d:'Interlocking cedar and gold leaf; a row of small royal portraits was added later round its base.' } } ] },
+      { id:'munecas', v:{ p:[57, 1.6, 260.5], t:[57, 3.6, 253] },
+        tr:{ t:'Bebekler Avlusu', d:'Sarayın özel bölümünün küçük avlusu. Adını kemerlerden birinin dibindeki dört küçük yüzden ("bebekler") alır; onları bulmanın şans getirdiği söylenir. Alt kat 14. yüzyıldan, üst katlar ve cam tavan 19. yüzyılda, II. İsabel döneminde eklendi.' },
+        en:{ t:'Court of the Dolls', d:'The small court of the private part of the palace. It is named after four tiny faces ("dolls") at the foot of one of the arches; finding them is said to bring luck. The ground floor is 14th-century; the upper floors and the glass roof were added in the 19th century under Isabella II.' },
+        hot:[ { p:[57, 3.4, 253.2], tr:{ t:'Dört küçük yüz', d:'Kemerlerden birinin başlangıcında, alçı süslemenin içinde gizlidir.' }, en:{ t:'Four tiny faces', d:'Hidden in the stucco where one of the arches springs.' } } ] },
+      { id:'gotico', v:{ p:[-24, 1.6, 285], t:[-70, 5, 285] },
+        tr:{ t:'Gotik Saray', d:'Sevilla\'yı alan III. Fernando\'nun oğlu Bilge Alfonso 13. yüzyılda Muvahhid sarayının yerine Gotik salonlar yaptırdı; bunlar 16. ve 18. yüzyılda yeniden düzenlendi ve bugün V. Karl Salonları diye anılır. Duvarlarda 16. yüzyıl çini lambrileri ve V. Karl\'ın Tunus seferini (1535) anlatan duvar halılarının 18. yüzyıl kopyaları vardır.' },
+        en:{ t:'Gothic Palace', d:'In the 13th century Alfonso the Wise, son of Ferdinand III who took Seville, built Gothic halls in place of the Almohad palace; they were remodelled in the 16th and 18th centuries and are now called the Halls of Charles V. The walls carry 16th-century tile dados and 18th-century copies of the tapestries of Charles V\'s Tunis campaign (1535).' },
+        hot:[ { p:[-48, 6, 299], tr:{ t:'Tunus duvar halıları', d:'Halılardan birinde Akdeniz\'in haritası, alışılmışın tersine güney yukarıda olacak biçimde çizilmiştir.' }, en:{ t:'Tunis tapestries', d:'One of them shows a map of the Mediterranean drawn, unusually, with south at the top.' } } ] },
+      { id:'banos', v:{ p:[-60, -6.4, 227], t:[-28, -5.5, 227] },
+        tr:{ t:'María de Padilla Hamamları', d:'Patio del Crucero\'nun altındaki tonozlu yer altı sarnıcı; yukarıdaki bahçenin yağmur suyunu toplar. Adını I. Pedro\'nun sevgilisi María de Padilla\'dan alır; efsaneye göre burada yıkanırdı. Avlu 12. yüzyılda iki katlı bir Muvahhid bahçesiydi; sarnıç onun alt katının kalıntısıdır.' },
+        en:{ t:'Baths of María de Padilla', d:'The vaulted underground cistern beneath the Patio del Crucero, collecting rainwater from the garden above. It is named after María de Padilla, Pedro I\'s mistress, who according to legend bathed here. In the 12th century the court was a two-level Almohad garden; the cistern is a remnant of its lower level.' },
+        hot:[ { p:[-45, -5.6, 227], tr:{ t:'Sarnıç', d:'Tonozun altındaki uzun, dar havuz suyu ve ışığı yansıtır.' }, en:{ t:'The cistern', d:'The long, narrow pool beneath the vault reflects the water and the light.' } } ] },
+      { id:'jardines', v:{ p:[6, 1.6, 335], t:[-42, 3, 314] },
+        tr:{ t:'Bahçeler', d:'Sarayların güneyinde, farklı yüzyıllardan bahçeler birbirine açılır. Merkür Havuzu bir zamanlar bahçelerin su deposuydu; ortasında tanrı Merkür\'ün bronz heykeli durur. Arkasındaki eski surun üzerine 17. yüzyıl başında yapılan Grutesk Galerisi\'nden bütün bahçe görülür. Daha güneyde V. Karl\'ın 1540\'larda yaptırdığı çinili köşk vardır. Bahçeler, "Game of Thrones" dizisinde Dorne sahnelerinin çekildiği yerdir.' },
+        en:{ t:'The gardens', d:'South of the palaces, gardens from different centuries open into each other. The Mercury Pool was once the gardens\' reservoir, with a bronze statue of the god in the middle. The Grotesque Gallery, built on the old wall behind it in the early 17th century, looks out over the whole garden. Further south is the tiled pavilion Charles V had built in the 1540s. The gardens were where the Dorne scenes of "Game of Thrones" were filmed.' },
+        hot:[ { p:[-42, 7, 314], tr:{ t:'Merkür Havuzu', d:'Havuz, bahçeleri sulayan suyun toplandığı depoydu.' }, en:{ t:'Mercury Pool', d:'The pool was the tank where the water for the gardens was collected.' } },
+              { p:[-26, 12, 340], tr:{ t:'Grutesk Galerisi', d:'Eski sur, kaba taş ve kabuk süslemelerle bir "mağara" görünümüne büründürüldü.' }, en:{ t:'Grotesque Gallery', d:'The old wall was dressed up as a "grotto" with rough stone and shell decoration.' } },
+              { p:[60, 8, 420], far:true, tr:{ t:'V. Karl Köşkü', d:'Kare köşkün duvarları çinilerle kaplıdır; ortasında küçük bir çeşme vardır.' }, en:{ t:'Pavilion of Charles V', d:'The walls of the square pavilion are lined with tiles, with a small fountain in the middle.' } } ] }
+    ]
+  };
+
+  // ---------- Archivo de Indias ----------
+  const indias = {
+    orbit: { t: [-30, 6, 100], dist: 150, yaw: 2.2, pitch: -0.45 },
+    build(B) {
+      sevContext(B, 'ind', 47, 150);
+      const x0 = -58, x1 = -2, z0 = 72, z1 = 128, cx = -30, cz = 100, BR = '#d29a7a', SN = '#ece0c8', H1 = 8.5, H2 = 16.5;
+      B.plane(cx, 0.05, cz, 70, 70, '#cdbfa2');
+      // outer walls: brick with stone pilasters, windows on two floors
+      const sides = [[[x0, z0], [x1, z0]], [[x1, z0], [x1, z1]], [[x1, z1], [x0, z1]], [[x0, z1], [x0, z0]]];
+      sides.forEach(([a, b], si) => {
+        wallg(B, a[0], a[1], b[0], b[1], 0, H2, 1.2, BR, si === 3 ? [[0.5, 3.4, 5.2]] : []);
+        const L = 56, ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, nx = -uz, nz = ux, out = (cx - (a[0] + b[0]) / 2) * nx + (cz - (a[1] + b[1]) / 2) * nz > 0 ? -1 : 1;
+        for (let k = 0; k <= 10; k++) { const s = k * L / 10, px = a[0] + ux * s + nx * out * 0.7, pz = a[1] + uz * s + nz * out * 0.7; B.box(px, 0, pz, ux ? 1.1 : 0.4, H2, uz ? 1.1 : 0.4, SN); }
+        for (let k = 0; k < 10; k++) { const s = (k + 0.5) * L / 10, px = a[0] + ux * s + nx * out * 0.65, pz = a[1] + uz * s + nz * out * 0.65; if (si === 3 && k === 5) continue; for (const [y, hh] of [[2.6, 3.4], [10.6, 3.6]]) { B.box(px, y - 0.3, pz, ux ? 2.6 : 0.3, hh + 0.6, uz ? 2.6 : 0.3, SN); B.box(px + nx * out * 0.05, y, pz + nz * out * 0.05, ux ? 1.8 : 0.3, hh, uz ? 1.8 : 0.3, '#2b2622'); } }
+        B.box((a[0] + b[0]) / 2 + nx * out * 0.6, H1 - 0.3, (a[1] + b[1]) / 2 + nz * out * 0.6, ux ? L : 0.6, 0.6, uz ? L : 0.6, SN);
+        // parapet with pinnacles
+        B.box((a[0] + b[0]) / 2, H2, (a[1] + b[1]) / 2, ux ? L + 1.2 : 1.4, 0.6, uz ? L + 1.2 : 1.4, SN, { roof:true });
+        for (let k = 0; k <= 10; k++) { const s = k * L / 10, px = a[0] + ux * s, pz = a[1] + uz * s; B.box(px, H2 + 0.6, pz, 0.9, 0.9, 0.9, SN, { roof:true }); pyr(B, px, H2 + 1.5, pz, 0.8, 0.8, 1.4, SN, { roof:true }); B.dome(px, H2 + 2.9, pz, 0.3, SN, { seg:6, roof:true }); }
+        for (let k = 0; k < 10; k++) { const s = (k + 0.5) * L / 10; B.box(a[0] + ux * s, H2 + 0.6, a[1] + uz * s, ux ? 4.2 : 0.5, 0.9, uz ? 4.2 : 0.5, SN, { roof:true }); }
+      });
+      B.box(x0 - 0.9, 0, cz, 0.6, 7, 6.4, SN); B.box(x0 - 1.2, 7, cz, 0.6, 1, 7, SN); B.box(x0 - 0.7, 0, cz, 0.2, 5.2, 3.4, '#4a2e1e');
+      // courtyard: arcades below, windowed gallery above
+      const p0 = -42, p1 = -18, q0 = 88, q1 = 112;
+      B.plane(cx, 0.12, cz, 24, 24, '#e2d8c4'); for (let i = 0; i < 6; i++) B.plane(cx, 0.18, q0 + 2 + i * 4, 24, 0.4, '#bfb39a');
+      for (const [a, b] of [[[p0, q0], [p1, q0]], [[p1, q0], [p1, q1]], [[p1, q1], [p0, q1]], [[p0, q1], [p0, q0]]]) { B.arches(a[0], a[1], b[0], b[1], 0, 4.4, H1, 1.1, 5, SN, { pier:1 }); B.arches(a[0], a[1], b[0], b[1], H1, H1 + 5, H2, 0.9, 5, BR, { pier:1.6 }); }
+      // floors and the ring of rooms around the court
+      B.plane(-49.5, 0.12, 120, 17, 16, SV.marbleP); B.box(-49.5, H2 - 0.4, 120, 17, 0.4, 16, '#efe7d8', { roof:true });
+      for (const [ax, az, bx, bz] of [[x0, z0, x1, q0], [-41, q1, x1, z1], [x0, q0, p0, q1], [p1, q0, x1, q1]]) { B.box((ax + bx) / 2, H1, (az + bz) / 2, bx - ax, 0.4, bz - az, '#d8cdb8'); B.plane((ax + bx) / 2, 0.12, (az + bz) / 2, bx - ax, bz - az, '#d9cfbb'); B.box((ax + bx) / 2, H2 - 0.4, (az + bz) / 2, bx - ax, 0.4, bz - az, '#efe7d8', { roof:true }); }
+      // shelving of mahogany and cedar along the upper galleries
+      for (const [ax, az, bx, bz] of [[x0 + 1, z0 + 1.2, x1 - 1, z0 + 1.2], [x0 + 1, q0 - 1.4, p0, q0 - 1.4], [p1, q0 - 1.4, x1 - 1, q0 - 1.4], [x0 + 1, z1 - 1.2, x1 - 1, z1 - 1.2], [x1 - 1.2, z0 + 1, x1 - 1.2, z1 - 1]]) {
+        const L = Math.hypot(bx - ax, bz - az), n = Math.floor(L / 3); for (let i = 0; i < n; i++) { if (i % 4 === 3) continue; const t = (i + 0.5) / n, px = ax + (bx - ax) * t, pz = az + (bz - az) * t, rot = Math.atan2(bz - az, bx - ax); B.box(px, H1 + 0.4, pz, 2.7, 4.2, 0.9, '#6b3a22', { rot }); for (let r = 0; r < 4; r++) B.box(px, H1 + 0.8 + r, pz, 2.5, 0.6, 0.95, r % 2 ? '#8a5a3a' : '#a0703f', { rot }); } }
+      for (let i = 0; i < 5; i++) B.box(-50 + i * 9, H1 + 0.4, 80, 2.4, 1, 1.2, '#7a5134');
+      // grand staircase of pink and black marble (18th c.)
+      hall(B, x0 + 1, q1 + 1, -41.5, z1 - 1, H2 - 0.6, { col:'#f1e9d6', floor:false, dado:false, g:{ n:[[0.35, 3, 3.6], [0.13, 3.2, 11.5, 8.9]], e:[[0.6, 3, 3.6]] } });
+      B.stairs(-46, 0, 121, 3.2, 9, H1 * 0.5, 12, SV.marbleP, { rot:Math.PI }); B.box(-55, 0, 120.5, 5, H1 * 0.5, 4.6, SV.slate); B.stairs(-55, H1 * 0.5, 115.4, 3.2, 5.5, H1 * 0.5, 8, SV.marbleP, { rot:-Math.PI / 2 });
+      for (const z of [119.1, 122.9]) B.slope(-50.5, z, 4.5, -41.5, z, 0.5, 0.2, SV.slate);
+      B.dome(-49.5, H2, 120, 3.4, '#efe7d8', { seg:12, squash:0.7, roof:true }); B.cyl(-49.5, H2 + 2.3, 120, 1, 1.6, SN, { seg:8, roof:true });
+      for (let i = 0; i < 6; i++) B.tree(-66, 0, 76 + i * 10, 1.1, 'orange');
+    },
+    rooms: [
+      { id:'fachada', v:{ p:[-74, 1.6, 100], t:[-30, 9, 100] },
+        tr:{ t:'Tüccarların Borsası', d:'Sevilla\'nın tüccarları alışverişlerini katedralin basamaklarında yapıyordu; kilise buna itiraz edince II. Felipe onlara bir borsa binası yaptırdı. Casa Lonja de Mercaderes, El Escorial\'in mimarı Juan de Herrera\'nın tasarımıyla 1584–1598 arasında yapıldı. Tuğla duvarlar, taş pilastırlar ve korkuluk boyunca sıralanan piramit külahlar Herrera üslubunun sadeliğini gösterir.' },
+        en:{ t:'The Merchants\' Exchange', d:'Seville\'s merchants did their business on the steps of the cathedral; when the church objected, Philip II gave them an exchange of their own. The Casa Lonja de Mercaderes was built in 1584–1598 to a design by Juan de Herrera, architect of El Escorial. Brick walls, stone pilasters and the pyramid finials along the parapet show the plainness of Herrera\'s style.' },
+        hot:[ { p:[-59, 6, 100], tr:{ t:'Giriş', d:'Arşiv bugün ücretsiz gezilebilir; belgelerin bir kısmı sergilenir, okuma salonu araştırmacılara açıktır.' }, en:{ t:'Entrance', d:'The archive can be visited free of charge; some documents are on display and the reading room is open to researchers.' } },
+              { p:[-58, 19.5, 80], tr:{ t:'Korkuluk ve külahlar', d:'Damın çevresindeki taş korkuluk ve piramit külahlar binanın siluetini belirler.' }, en:{ t:'Parapet and finials', d:'The stone parapet and pyramid finials round the roof give the building its outline.' } } ] },
+      { id:'patio', v:{ p:[-25, 1.6, 106], t:[-36, 7, 90] },
+        tr:{ t:'Avlu', d:'Kare avlu, alt katta yuvarlak kemerli revaklarla, üst katta pencereli galerilerle çevrilidir. 1785\'te III. Carlos, İspanya\'nın Amerika ve Filipinler\'deki yönetimiyle ilgili ülkenin dört bir yanına dağılmış belgeleri burada toplattı; o yıldan beri bina Archivo General de Indias\'tır.' },
+        en:{ t:'Courtyard', d:'The square court is surrounded by round-arched arcades below and windowed galleries above. In 1785 Charles III had the documents on Spain\'s rule in the Americas and the Philippines, scattered across the country, gathered here; since then the building has been the Archivo General de Indias.' },
+        hot:[ { p:[-42, 5.5, 100], tr:{ t:'Revaklar', d:'Borsa günlerinde tüccarlar bu revakların altında pazarlık ederdi.' }, en:{ t:'Arcades', d:'In the exchange\'s day merchants bargained under these arcades.' } } ] },
+      { id:'escalera', v:{ p:[-41, 1.6, 120], t:[-55, 7, 118] },
+        tr:{ t:'Büyük merdiven', d:'Üst kata çıkan geniş merdiven, arşiv kurulurken 18. yüzyılın sonunda pembe ve siyah mermerle yapıldı.' },
+        en:{ t:'Grand staircase', d:'The broad stair to the upper floor was built in pink and black marble at the end of the 18th century, when the archive was set up.' },
+        hot:[ { p:[-55, 5.4, 120.5], tr:{ t:'Mermer basamaklar', d:'Pembe mermer basamaklar ve siyah mermer korkuluk kenarları.' }, en:{ t:'Marble steps', d:'Pink marble steps and black marble edging.' } } ] },
+      { id:'galeria', v:{ p:[-6, 10.5, 79], t:[-50, 11, 79] },
+        tr:{ t:'Üst galeriler ve belgeler', d:'Üst kattaki uzun galeriler, 18. yüzyılda Küba maunu ve sediri ile yapılan raflarla kaplıdır. Arşivde yaklaşık 43.000 belge dosyası, 80 milyonu aşkın sayfa vardır: Kolomb\'un mektupları, Macellan seferinin hesap defterleri, Amerika şehirlerinin planları ve Cervantes\'in 1590\'da Amerika\'da bir görev isteyen (ve geri çevrilen) dilekçesi bunlardan bazılarıdır.' },
+        en:{ t:'Upper galleries and the documents', d:'The long galleries of the upper floor are lined with 18th-century shelving of Cuban mahogany and cedar. The archive holds about 43,000 bundles of documents, more than 80 million pages: Columbus\'s letters, the account books of Magellan\'s voyage, plans of American cities and Cervantes\'s petition of 1590 asking for a post in the Americas (which was refused) are among them.' },
+        hot:[ { p:[-40, 13.5, 73.5], tr:{ t:'Maun raflar', d:'Rafların üstündeki ahşap etiketler belge dizilerini gösterir.' }, en:{ t:'Mahogany shelves', d:'Wooden labels on the shelves mark the series of documents.' } },
+              { p:[-30, 10.4, 80], tr:{ t:'Vitrinler', d:'Galerilerde haritalar, planlar ve imzalı belgelerden seçmeler sergilenir.' }, en:{ t:'Display cases', d:'Maps, plans and signed documents are shown in a selection along the galleries.' } } ] }
+    ]
+  };
+
+  // ---------- Torre del Oro ----------
+  const oro = {
+    orbit: { t: [-283, 14, 377], dist: 115, yaw: 1.25, pitch: -0.28 },
+    build(B) {
+      sevContext(B, 'oro', 59, 150);
+      const X = -283, Z = 377, GO = '#d9c08a', GO2 = '#c9ad74';
+      // promenade along the river
+      for (let t = -140; t <= 140; t += 14) { const e = bankE(t), x = e[0] - RV.nW[0] * 20, z = e[1] - RV.nW[1] * 20; B.tree(x, 0, z, 1.2, 'orange'); }
+      // first body (1220–1221): twelve walls round a hollow core, floors inside
+      const P = (r, i, y) => [X + Math.cos(i / 12 * Math.PI * 2 + Math.PI / 12) * r, y, Z + Math.sin(i / 12 * Math.PI * 2 + Math.PI / 12) * r];
+      B.cyl(X, 0, Z, 8.3, 0.8, '#bfa877', { seg:12 });
+      for (let i = 0; i < 12; i++) { const a = P(7.4, i, 0), b = P(7.4, i + 1, 0); wallg(B, a[0], a[2], b[0], b[2], 0.8, 16.7, 1.6, GO, i === 4 ? [[0.5, 1.8, 3.2]] : i % 3 === 1 ? [[0.5, 0.8, 9.8, 7.6]] : []); }
+      B.disc(X, 0.85, Z, 6.6, '#cfc1a2'); B.disc(X, 8.6, Z, 6.6, '#b9ab8c'); B.cyl(X, 8.2, Z, 6.6, 0.4, '#b9ab8c', { seg:12 });
+      B.cyl(X, 17.2, Z, 7.7, 0.5, GO2, { seg:12, roof:true });
+      for (let i = 0; i < 24; i++) { const q = P(7.2, i / 2, 17.7); const r = (i / 24 * Math.PI * 2 + Math.PI / 12) + Math.PI / 2; B.box(q[0], 17.7, q[2], 1.3, 1.1, 0.9, GO, { rot:r }); pyr(B, q[0], 18.8, q[2], 0.9, 0.9, 0.5, GO, { roof:true }); }
+      // museum inside: ship models, cases and charts
+      B.box(X, 0.85, Z, 3.4, 0.9, 1.2, '#6b4c33'); B.box(X, 1.75, Z, 3, 0.6, 0.9, '#7a5134'); B.cyl(X - 0.7, 2.3, Z, 0.06, 3, '#5a3a22', { seg:5 }); B.cyl(X + 0.7, 2.3, Z, 0.06, 2.6, '#5a3a22', { seg:5 }); B.box(X - 0.7, 3.3, Z, 0.05, 1.6, 1.3, '#efe7d8'); B.box(X + 0.7, 3.1, Z, 0.05, 1.4, 1.1, '#efe7d8');
+      for (const i of [1, 4, 7, 10]) { const q = P(5.3, i + 0.5, 0.85); B.box(q[0], 0.85, q[2], 1.4, 1.1, 0.7, '#7a5134'); B.box(q[0], 1.95, q[2], 1.3, 0.8, 0.6, '#cfe3ea'); }
+      // second body (14th c.) and the top with its golden dome (1760)
+      B.cyl(X, 17.7, Z, 4.6, 9.6, GO, { seg:12 });
+      for (let i = 0; i < 12; i += 2) { const q = P(4.62, i + 0.5, 21); B.box(q[0], 21, q[2], 0.9, 2.2, 0.9, '#3a2f28', { rot:((i + 0.5) / 12 * Math.PI * 2 + Math.PI / 12) + Math.PI / 2 }); }
+      for (let i = 0; i < 12; i++) { const q = P(4.4, i, 27.3); B.box(q[0], 27.3, q[2], 1, 1.1, 0.7, GO, { rot:(i / 12 * Math.PI * 2 + Math.PI / 12) + Math.PI / 2 }); }
+      B.cyl(X, 27.3, Z, 2.6, 6, SV.cream, { seg:16 }); for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; B.box(X + Math.cos(a) * 2.62, 29.3, Z + Math.sin(a) * 2.62, 0.7, 1.6, 0.7, '#3a2f28'); }
+      B.dome(X, 33.3, Z, 2.7, SV.gold, { seg:16, squash:0.95 }); B.cyl(X, 35.8, Z, 0.4, 0.8, SV.gold, { seg:8 }); B.dome(X, 36.6, Z, 0.5, SV.gold, { seg:8 });
+      // the wall that ran towards the Alcázar, and the Torre de la Plata
+      B.wall(X + 6, Z - 3, -205, 338, 0, 10, 2.6, SV.red, { merlon:true }); B.cyl(-205, 0, 338, 4.6, 14, SV.red2, { seg:8 }); B.ring([[-209, 334], [-201, 334], [-201, 342], [-209, 342]], 14, 1.1, 0.7, SV.red2, { merlon:true });
+      // the chain across the river, and two ships of 1248
+      const w0 = [X + RV.nW[0] * 8, Z + RV.nW[1] * 8], w1 = [X + RV.nW[0] * (RV.w + 12), Z + RV.nW[1] * (RV.w + 12)];
+      for (let i = 0; i <= 40; i++) { const t = i / 40, x = w0[0] + (w1[0] - w0[0]) * t, z = w0[1] + (w1[1] - w0[1]) * t, y = 1.2 - Math.sin(t * Math.PI) * 2.4; B.box(x, y, z, 1.4, 0.35, 0.35, '#2b2622', { rot:Math.atan2(w1[1] - w0[1], w1[0] - w0[0]) }); }
+      B.box(w1[0], 0, w1[1], 6, 8, 6, SV.red2);
+      for (const [t, off] of [[-40, 55], [-22, 92]]) { const e = bankE(t), x = e[0] + RV.nW[0] * off, z = e[1] + RV.nW[1] * off, r = Math.atan2(RV.u[1], RV.u[0]); B.box(x, -1.6, z, 20, 3.4, 6, '#6b4c33', { rot:r }); B.box(x, 1.8, z, 20, 0.4, 6.4, '#7a5134', { rot:r }); B.cyl(x, 1.8, z, 0.25, 13, '#5a3a22', { seg:5 }); B.box(x, 6, z, 0.15, 6, 8, '#efe7d8', { rot:r }); B.box(x + RV.u[0] * 8, 2.2, z + RV.u[1] * 8, 4, 2.4, 5.6, '#6b4c33', { rot:r }); }
+    },
+    rooms: [
+      { id:'rio', v:{ p:[-252, 1.6, 408], t:[-283, 16, 377] },
+        tr:{ t:'Nehir kıyısında', d:'Muvahhid valisi Ebü\'l-Ula 1220–1221\'de nehri ve limanı korumak için on iki köşeli bu kuleyi yaptırdı; surlarla Alcázar\'a bağlanırdı. Kuleden karşı kıyıya kalın bir zincir gerildiği ve gemilerin geçişinin böyle kesildiği anlatılır. 1248 kuşatmasında amiral Ramón de Bonifaz\'ın gemileri Triana ile şehri bağlayan tekne köprüsünü kırınca Sevilla\'nın teslimi hızlandı. Adı, duvarlarındaki kireç ve saman sıvasının suya düşen altın yansımasından gelir.' },
+        en:{ t:'On the riverbank', d:'The Almohad governor Abu l-Ula had this twelve-sided tower built in 1220–1221 to guard the river and the port; walls linked it to the Alcázar. A thick chain is said to have been stretched from it to the far bank to stop ships. In the siege of 1248, when Admiral Ramón de Bonifaz\'s ships broke the bridge of boats linking Triana to the city, Seville\'s surrender came quickly. Its name comes from the golden reflection its lime-and-straw render cast on the water.' },
+        hot:[ { p:[-283, 20, 377], tr:{ t:'Üç gövde', d:'Alttaki on iki köşeli gövde Muvahhid (1220–1221), ortadaki 14. yüzyıldan, en üstteki altın kubbeli silindir ise 1755 Lizbon depreminden sonra, 1760\'ta eklendi.' }, en:{ t:'Three stages', d:'The twelve-sided lower stage is Almohad (1220–1221), the middle one 14th-century, and the cylinder with the golden dome on top was added in 1760, after the Lisbon earthquake of 1755.' } },
+              { p:[-345, 1.5, 418], tr:{ t:'Zincir', d:'Nehri kapatan zincir kuşatma zamanında gemileri durdururdu; karşı kıyıda başka bir kuleye bağlanırdı.' }, en:{ t:'The chain', d:'The chain across the river stopped ships in time of siege; on the far bank it was fixed to another tower.' } } ] },
+      { id:'muze', v:{ p:[-278.5, 2.45, 377], t:[-288, 2, 377] },
+        tr:{ t:'Deniz Müzesi', d:'Kule 1944\'ten beri küçük bir deniz müzesidir: gemi maketleri, eski haritalar, seyir aletleri ve Sevilla limanının Amerika ticaretindeki rolünü anlatan belgeler sergilenir.' },
+        en:{ t:'Naval Museum', d:'Since 1944 the tower has housed a small naval museum: ship models, old charts, navigation instruments and documents on the part Seville\'s port played in the trade with the Americas.' },
+        hot:[ { p:[-283, 4.2, 377], tr:{ t:'Gemi maketi', d:'Kalyon ve karavela maketleri, Sevilla\'dan Amerika\'ya giden filoların gemilerini gösterir.' }, en:{ t:'Ship model', d:'Models of galleons and caravels show the ships of the fleets that sailed from Seville to the Americas.' } } ] },
+      { id:'teras', v:{ p:[-279.6, 19.3, 372.4], t:[44, 45, -45] },
+        tr:{ t:'Terasta', d:'Birinci gövdenin damındaki mazgallı terastan nehir, karşı kıyıda Triana mahallesi, kuzeyde Maestranza boğa arenası ve kuzeydoğuda katedral ile Giralda görülür.' },
+        en:{ t:'On the terrace', d:'From the battlemented terrace on top of the first stage you see the river, the Triana quarter on the far bank, the Maestranza bullring to the north and the cathedral and Giralda to the north-east.' },
+        hot:[ { p:[44, 112, -45], far:true, tr:{ t:'Giralda', d:'Yarım kilometre kadar kuzeydoğuda, katedralin çan kulesi.' }, en:{ t:'Giralda', d:'About half a kilometre to the north-east, the cathedral\'s bell tower.' } },
+              { p:[-495, 16, -44], far:true, tr:{ t:'Maestranza', d:'1761–1881 arasında yapılan boğa arenası, nehir kıyısında.' }, en:{ t:'Maestranza', d:'The bullring, built between 1761 and 1881, by the river.' } },
+              { p:[-440, 10, 470], far:true, tr:{ t:'Triana', d:'Nehrin karşısındaki çömlekçiler ve denizciler mahallesi; Sevilla\'nın çini atölyeleri buradaydı.' }, en:{ t:'Triana', d:'The potters\' and sailors\' quarter across the river; Seville\'s tile workshops were here.' } } ] }
+    ]
+  };
+
+  return { alcazaba, gibralfaro, catedral_mlg: catedral, teatro, alhambra, generalife, catedral_sev, alcazar_sev, indias, oro };
 })();
 
 </script>
