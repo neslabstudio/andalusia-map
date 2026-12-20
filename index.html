@@ -6,7 +6,10 @@
 <title>Endülüs Rehberi</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without holding back the first paint -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap"></noscript>
 <style>
 /* VOICE: a calm, knowledgeable travelling companion; dense facts, short sentences.
    IDEA: a portolan chart crossed with Nasrid tilework: kingdoms as glazed colour fields on a cobalt sea.
@@ -2212,20 +2215,14 @@ function renderEra() {
   const e = G.eras[eraIdx];
   $('#gPol').innerHTML = e.r.map((r, i) => r.a.map(a => `<path class="pol" data-pol="${i}" fill="${G.P[r.p][2]}" d="${pathOf(a)}"/>`).join('')).join('');
   $('#gIsl').innerHTML = Object.entries(G.islands).map(([k, p]) => { const o = e.isl[k]; return `<path class="isl${o ? ' pol' : ''}" ${o ? `data-ipol="${o}"` : ''} fill="${o ? G.P[o][2] : 'var(--land)'}" d="${pathOf(p)}"/>`; }).join('');
-  // relations
-  const rels = G.relations.filter(r => r.y >= e.w[0] && r.y <= e.w[1]);
-  let h = '';
-  if (showRel) for (const r of rels) {
-    const c = REL_COL[r.type], dash = REL_DASH[r.type];
-    for (const rt of r.routes) {
-      const pts = rt.map(p => px(placeLL(p)));
-      if (pts.length === 1) { h += `<g class="mk" data-rel="${r.id}"><circle class="relU" cx="${pts[0][0]}" cy="${pts[0][1]}" r="0" /><circle data-relpt cx="${pts[0][0]}" cy="${pts[0][1]}" fill="${c}" stroke="#000" stroke-opacity=".5" vector-effect="non-scaling-stroke"/></g>`; continue; }
-      let d = `M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
-      for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1]; const cx = (a[0] + b[0]) / 2 - dy * 0.16, cy = (a[1] + b[1]) / 2 + dx * 0.16; d += `Q${cx.toFixed(2)},${cy.toFixed(2)} ${b[0].toFixed(2)},${b[1].toFixed(2)}`; }
-      h += `<path class="relU" d="${d}" stroke-width="5"/><path class="relC" d="${d}" stroke="${c}" stroke-width="2.6" ${dash ? `stroke-dasharray="${dash}"` : ''} marker-end="url(#ar-${r.type})"/><path class="relH" data-rel="${r.id}" d="${d}"/>`;
-    }
-  }
-  $('#gRel').innerHTML = h;
+  // relations: geometry here, drawing (clipped to the view) in renderRel
+  relGeo = showRel ? G.relations.filter(r => r.y >= e.w[0] && r.y <= e.w[1]).flatMap(r => r.routes.map(rt => {
+    const pts = rt.map(p => px(placeLL(p)));
+    if (pts.length === 1) return { r, pt:pts[0] };
+    const cs = []; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1]; cs.push([a, [(a[0] + b[0]) / 2 - dy * 0.16, (a[1] + b[1]) / 2 + dx * 0.16], b]); }
+    const all = cs.flat(); return { r, cs, bb:[Math.min(...all.map(p => p[0])), Math.min(...all.map(p => p[1])), Math.max(...all.map(p => p[0])), Math.max(...all.map(p => p[1]))] };
+  })) : [];
+  renderRel();
   renderEraCard(); renderLegend(); renderScaled();
   $('#eraRange').value = eraIdx; $('#eraBig').textContent = e.lab[LANG === 'tr' ? 0 : 1];
   try { localStorage.setItem('eg-era', eraIdx); } catch (err) {}
@@ -2243,6 +2240,46 @@ function renderLegend() {
   $('#legBtn').onclick = () => { legendMin = !legendMin; renderLegend(); };
   $('#cbRoute').onchange = e => { showRoute = e.target.checked; renderScaled(); };
 }
+// Relations are drawn only inside an area around the view (relR). Dashed, non-scaling strokes on a
+// path that runs far off-screen make the browser paint every dash, which made city-zoom panning slow.
+let relGeo = [], relR = null, relT = 0;
+const fx = v => v.toFixed(2);
+function clipPoly(pts, R) {
+  // Liang–Barsky on each segment; returns the visible runs of the polyline
+  const out = []; let cur = null;
+  for (let i = 1; i < pts.length; i++) {
+    let [x0, y0] = pts[i - 1], [x1, y1] = pts[i], t0 = 0, t1 = 1; const dx = x1 - x0, dy = y1 - y0; let ok = true;
+    for (const [p, q] of [[-dx, x0 - R[0]], [dx, R[2] - x0], [-dy, y0 - R[1]], [dy, R[3] - y0]]) {
+      if (p === 0) { if (q < 0) { ok = false; break; } continue; }
+      const t = q / p; if (p < 0) { if (t > t1) { ok = false; break; } if (t > t0) t0 = t; } else { if (t < t0) { ok = false; break; } if (t < t1) t1 = t; }
+    }
+    if (!ok) { cur = null; continue; }
+    const a = [x0 + dx * t0, y0 + dy * t0], b = [x0 + dx * t1, y0 + dy * t1];
+    if (!cur || t0 > 0) { cur = [a]; out.push(cur); }
+    cur.push(b); if (t1 < 1) cur = null;
+  }
+  return out;
+}
+function renderRel() {
+  const k = vb.w / Math.max(1, svgW());
+  relR = [vb.x - vb.w, vb.y - vb.h, vb.x + 2 * vb.w, vb.y + 2 * vb.h];
+  let h = '';
+  for (const g of relGeo) {
+    const r = g.r, c = REL_COL[r.type], dash = REL_DASH[r.type];
+    if (g.pt) { h += `<g class="mk" data-rel="${r.id}"><circle class="relU" cx="${g.pt[0]}" cy="${g.pt[1]}" r="0" /><circle data-relpt cx="${g.pt[0]}" cy="${g.pt[1]}" r="${7 * k}" fill="${c}" stroke="#000" stroke-opacity=".5" vector-effect="non-scaling-stroke"/></g>`; continue; }
+    const R = relR, bb = g.bb; if (bb[2] < R[0] || bb[0] > R[2] || bb[3] < R[1] || bb[1] > R[3]) continue;
+    let runs;
+    if (bb[0] >= R[0] && bb[2] <= R[2] && bb[1] >= R[1] && bb[3] <= R[3]) runs = [{ d:`M${fx(g.cs[0][0][0])},${fx(g.cs[0][0][1])}` + g.cs.map(([, q, b]) => `Q${fx(q[0])},${fx(q[1])} ${fx(b[0])},${fx(b[1])}`).join(''), end:true }];
+    else {
+      const pts = []; g.cs.forEach(([a, q, b], j) => { for (let i = j ? 1 : 0; i <= 64; i++) { const t = i / 64, u = 1 - t; pts.push([u * u * a[0] + 2 * u * t * q[0] + t * t * b[0], u * u * a[1] + 2 * u * t * q[1] + t * t * b[1]]); } });
+      const last = pts[pts.length - 1];
+      runs = clipPoly(pts, R).map(run => ({ d:'M' + run.map(p => fx(p[0]) + ',' + fx(p[1])).join('L'), end:run[run.length - 1] === last || (run[run.length - 1][0] === last[0] && run[run.length - 1][1] === last[1]) }));
+    }
+    for (const { d, end } of runs) h += `<path class="relU" d="${d}" stroke-width="5"/><path class="relC" d="${d}" stroke="${c}" stroke-width="2.6" ${dash ? `stroke-dasharray="${dash}"` : ''}${end ? ` marker-end="url(#ar-${r.type})"` : ''}/><path class="relH" data-rel="${r.id}" d="${d}"/>`;
+  }
+  $('#gRel').innerHTML = h;
+}
+function renderRelSoon() { cancelAnimationFrame(relT); relT = requestAnimationFrame(renderRel); }
 // view-dependent: markers, labels sizes
 function renderScaled() {
   const k = vb.w / Math.max(1, svgW());
@@ -2265,7 +2302,7 @@ function renderScaled() {
   const trip = CT.cities.map(c => px(c.ll));
   $('#gRoute').innerHTML = showRoute ? `<path class="route" d="M${trip.map(p => p.map(v => v.toFixed(3)).join(',')).join('L')}"/>` : '';
   // event points
-  svg.querySelectorAll('[data-relpt]').forEach(c => c.setAttribute('r', 7 * k));
+  renderRel();
   // places
   let pl = '';
   const zoomed = vb.w < 140, city = vb.w < 8; svg.classList.toggle('cityz', city);
@@ -2296,7 +2333,9 @@ function renderScaled() {
   if (evPin) { const q = px(evPin); pl += `<g pointer-events="none"><circle cx="${q[0]}" cy="${q[1]}" r="${14 * k}" fill="rgba(192,57,43,.2)" stroke="#c0392b" stroke-width="${3 * k}"/><circle cx="${q[0]}" cy="${q[1]}" r="${4 * k}" fill="#c0392b"/></g>`; }
   $('#gPl').innerHTML = pl;
 }
-function setVB(v) { vb = v; svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`); }
+function setVB(v) { vb = v; svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
+  // redraw relations once the view leaves the drawn area or zooms in more than 3x since the last draw
+  if (relR && (v.x < relR[0] || v.y < relR[1] || v.x + v.w > relR[2] || v.y + v.h > relR[3] || v.w * 9 < relR[2] - relR[0])) renderRelSoon(); }
 function fitVisible(lon0, lat0, lon1, lat1) {
   const a = px([lon0, lat1]), b = px([lon1, lat0]), bw = b[0] - a[0], bh = b[1] - a[1];
   const sr = svg.getBoundingClientRect(), W2 = svgW(), H2 = svgH();
@@ -2451,11 +2490,16 @@ const toggleLang = () => { LANG = LANG === 'tr' ? 'en' : 'tr'; applyLang(); if (
 $('#langBtn').onclick = toggleLang; $('#vLang').onclick = toggleLang;
 
 /* ---------- 3D engine ---------- */
-const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+const HEXC = {}, hex = h => HEXC[h] || (HEXC[h] = [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]);
 function Builder() { this.g = { main:[], roof:[] }; }
 Builder.prototype = {
   T(o) { return this.g[o && o.roof ? 'roof' : 'main']; },
-  tri(a, b, c, col, o) { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]; let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...n) || 1; n = n.map(x => x / l); if (n[1] < -0.2 || (Math.abs(n[1]) < 0.2 && false)) n = n; const g = this.T(o), cc = typeof col === 'string' ? hex(col) : col; for (const p of [a, b, c]) g.push(p[0], p[1], p[2], n[0], n[1], n[2], cc[0], cc[1], cc[2]); },
+  tri(a, b, c, col, o) {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= l; ny /= l; nz /= l;
+    const g = this.T(o), cc = typeof col === 'string' ? hex(col) : col, r = cc[0], gg = cc[1], bb = cc[2];
+    g.push(a[0], a[1], a[2], nx, ny, nz, r, gg, bb, b[0], b[1], b[2], nx, ny, nz, r, gg, bb, c[0], c[1], c[2], nx, ny, nz, r, gg, bb);
+  },
   quad(a, b, c, d, col, o) { this.tri(a, b, c, col, o); this.tri(a, c, d, col, o); },
   plane(x, y, z, w, d, col, o) { this.quad([x - w / 2, y, z - d / 2], [x + w / 2, y, z - d / 2], [x + w / 2, y, z + d / 2], [x - w / 2, y, z + d / 2], col, o); },
   disc(x, y, z, r, col, o) { const n = 20; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = (i + 1) / n * Math.PI * 2; this.tri([x, y, z], [x + Math.cos(a) * r, y, z + Math.sin(a) * r], [x + Math.cos(b) * r, y, z + Math.sin(b) * r], col, o); } },
@@ -2538,7 +2582,9 @@ function loadModel(mid) {
 const fwd = (yaw, pitch) => [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
 function camEye() { const c = V.cam; if (V.mode === 'walk') return c.pos; const f = fwd(c.yaw, c.pitch); return [c.t[0] - f[0] * c.dist, c.t[1] - f[1] * c.dist, c.t[2] - f[2] * c.dist]; }
 function matrix() { const cv = $('#gl'), c = V.cam, e = camEye(), f = fwd(c.yaw, c.pitch); const tgt = V.mode === 'walk' ? [e[0] + f[0], e[1] + f[1], e[2] + f[2]] : c.t; const off = cardOffset(); return M4.mul([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, off[0], off[1], 0, 1], M4.mul(M4.persp((V.mode === 'walk' ? 62 : 45) * Math.PI / 180, cv.width / Math.max(1, cv.height), V.mode === 'walk' ? 0.25 : 1, 2200), M4.look(e, tgt, [0, 1, 0]))); }
-function cardOffset() { const c = $('#vcard'); if (c.hidden) return [0, 0]; const st = $('#stage').getBoundingClientRect(), r = c.getBoundingClientRect(); if (innerWidth >= 900) return [(r.right - st.left) / st.width, 0]; return [0, Math.min(0.6, (st.bottom - r.top) / st.height)]; }
+// the card's place on screen is measured once and kept until the card or the stage changes size
+function cardOffset() { if (!V._co) V._co = measureCard(); return V._co; }
+function measureCard() { const c = $('#vcard'); if (c.hidden) return [0, 0]; const st = $('#stage').getBoundingClientRect(), r = c.getBoundingClientRect(); if (innerWidth >= 900) return [(r.right - st.left) / st.width, 0]; return [0, Math.min(0.6, (st.bottom - r.top) / st.height)]; }
 function draw() {
   if (!V.dprCap) V.dprCap = 2; const gl = V.gl, cv = $('#gl'), dpr = Math.min(V.dprCap, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
@@ -2586,7 +2632,7 @@ function goRoom(id) {
   V.anim = { t0:performance.now(), ms:matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 900, from, to:{ pos:[...V.room.v.p], yaw:from.yaw + dy, pitch:a.pitch } };
   renderRoomChips(); showRoom(V.room); buildOverlays();
 }
-function vcard(html, speechText, after) { const c = $('#vcard'); c.innerHTML = `<div class="ph"><div class="grab"><b></b></div><button class="x" aria-label="×">×</button></div><div class="pb">${html}</div>`; c.hidden = false; V.dirty = true; c.querySelector('.x').onclick = () => { c.hidden = true; V.dirty = true; }; bindLang(c); after && after(c); }
+function vcard(html, speechText, after) { const c = $('#vcard'); c.innerHTML = `<div class="ph"><div class="grab"><b></b></div><button class="x" aria-label="×">×</button></div><div class="pb">${html}</div>`; c.hidden = false; V._co = null; V.dirty = true; c.querySelector('.x').onclick = () => { c.hidden = true; V._co = null; V.dirty = true; }; bindLang(c); after && after(c); }
 function showBuildingCard() { V.hotI = null; const b = CT.buildings.find(x => x.id === V.bid), d = L(b); vcard(`<div class="meta"><span class="chip">${typeIcon(b.type)} ${esc(t('type')[b.type])}</span>${b.dobla ? DOBLA() : ''}${bEraChip(b)}</div><h2>${esc(d.t)}</h2><p>${esc(d.d)}</p><div class="btns">${speakBtn()}<a class="btn" href="${gmaps(b.q)}" target="_blank" rel="noopener">${t('gmaps')}</a>${b.link ? `<a class="btn" href="${esc(b.link)}" target="_blank" rel="noopener">${t('site')}</a>` : ''}</div><h3>${t('rooms')}</h3><ul class="list">${MD[V.mid].rooms.map(r => `<li><button data-r="${r.id}"><span class="nm">${esc(L(r).t)}</span></button></li>`).join('')}</ul><p class="note">${t('approx')}</p><div data-photos></div>`, d.t + '. ' + d.d, c => { c.querySelectorAll('[data-r]').forEach(b => b.onclick = () => goRoom(b.dataset.r)); renderPhotos(c, 'b|' + V.bid); }); }
 function showRoom(r) { V.hotI = null; const d = L(r); vcard(`<div class="meta"><span class="chip">${esc(L(CT.buildings.find(x => x.id === V.bid)).t)}</span></div><h2>${esc(d.t)}</h2><p>${esc(d.d)}</p><div class="btns">${speakBtn()}</div>${r.hot.length ? `<ul class="list">${r.hot.map((h, i) => `<li><button data-h="${i}"><span class="badge" style="margin:0;background:#c9a227;color:#1b1608">i</span><span class="nm">${esc(L(h).t)}</span></button></li>`).join('')}</ul>` : ''}<div data-photos></div>`, d.t + '. ' + d.d, c => { c.querySelectorAll('[data-h]').forEach(b => b.onclick = () => showHot(r, +b.dataset.h)); renderPhotos(c, `r|${V.mid}|${r.id}`); }); }
 function showHot(r, i) { V.hotI = [r, i]; const h = r.hot[i], d = L(h); vcard(`<div class="meta"><button class="chip" style="border:0" data-back>‹ ${esc(L(r).t)}</button></div><h2>${esc(d.t)}</h2><p>${esc(d.d)}</p><div class="btns">${speakBtn()}</div><div data-photos></div>`, d.t + '. ' + d.d, c => { c.querySelector('[data-back]').onclick = () => showRoom(r); renderPhotos(c, `h|${V.mid}|${r.id}|${i}`); }); }
@@ -2608,6 +2654,8 @@ function openViewer(bid) {
   V.mode = 'orbit'; $('#vTitle').textContent = L(b).t; renderModes(); renderRoomChips(); setMode('orbit'); showBuildingCard();
   V.last = performance.now(); cancelAnimationFrame(V.raf); V.raf = requestAnimationFrame(loop);
 }
+new ResizeObserver(() => { V._co = null; V.dirty = true; }).observe($('#vcard'));
+new ResizeObserver(() => { V._co = null; V.dirty = true; }).observe($('#stage'));
 $('#vBack').onclick = () => { $('#viewer').hidden = true; cancelAnimationFrame(V.raf); };
 function loop(now) {
   if ($('#viewer').hidden) return;
